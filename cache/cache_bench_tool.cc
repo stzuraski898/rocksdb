@@ -3,6 +3,8 @@
 //  COPYING file in the root directory) and Apache 2.0 License
 //  (found in the LICENSE.Apache file in the root directory).
 
+#include <cstdint>
+
 #include "cache_key.h"
 #ifdef GFLAGS
 #include <cinttypes>

@@ -11,6 +11,7 @@
 #include "table/cuckoo/cuckoo_table_reader.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <limits>
 #include <string>
 #include <utility>

@@ -14,6 +14,7 @@
 #include <time.h>
 
 #include <atomic>
+#include <cstdint>
 #include <memory>
 
 #include "file/writable_file_writer.h"

@@ -6,6 +6,7 @@
 #include "dynamic_bloom.h"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "memory/allocator.h"
 #include "port/port.h"

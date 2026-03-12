@@ -10,6 +10,8 @@
 #ifdef GFLAGS
 #ifdef NUMA
 #include <numa.h>
+
+#include <cstdint>
 #endif
 #ifndef OS_WIN
 #include <unistd.h>

@@ -31,6 +31,7 @@
 #include <array>
 #include <chrono>
 #include <cinttypes>
+#include <cstdint>
 #include <exception>
 #include <queue>
 #include <thread>

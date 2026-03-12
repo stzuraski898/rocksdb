@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "rocksdb/file_system.h"
 #include "rocksdb/system_clock.h"
 #include "trace_replay/io_tracer.h"

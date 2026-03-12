@@ -10,6 +10,7 @@
 #include "file/sequence_file_reader.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <mutex>
 
 #include "file/read_write_util.h"

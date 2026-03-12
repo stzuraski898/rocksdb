@@ -10,6 +10,7 @@
 #include "db/version_edit_handler.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <sstream>
 
 #include "db/blob/blob_file_reader.h"

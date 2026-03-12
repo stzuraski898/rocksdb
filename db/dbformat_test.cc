@@ -9,6 +9,8 @@
 
 #include "db/dbformat.h"
 
+#include <cstdint>
+
 #include "table/block_based/index_builder.h"
 #include "test_util/testharness.h"
 #include "test_util/testutil.h"

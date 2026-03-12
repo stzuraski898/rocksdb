@@ -7,6 +7,8 @@
 
 #include "rocksdb/utilities/memory_util.h"
 
+#include <cstdint>
+
 #include "db/db_impl/db_impl.h"
 
 namespace ROCKSDB_NAMESPACE {

@@ -53,6 +53,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #pragma once
 
+#include <cstdint>
+
 #include "../db.h"
 #include "../ft/comparator.h"
 #include "../portability/toku_pthread.h"
@@ -64,9 +66,9 @@ namespace toku {
 
 // Information about a lock wait
 struct lock_wait_info {
-  locktree *ltree;  // the tree where wait happens
+  locktree* ltree;  // the tree where wait happens
   TXNID waiter;     // the waiting transaction
-  void *m_extra;    // lock_request's m_extra
+  void* m_extra;    // lock_request's m_extra
 
   // The transactions that are waited for.
   std::vector<TXNID> waitees;
@@ -99,8 +101,8 @@ class lock_request {
 
   // effect: Resets the lock request parameters, allowing it to be reused.
   // requires: Lock request was already created at some point
-  void set(locktree *lt, TXNID txnid, const DBT *left_key, const DBT *right_key,
-           type lock_type, bool big_txn, void *extra = nullptr);
+  void set(locktree* lt, TXNID txnid, const DBT* left_key, const DBT* right_key,
+           type lock_type, bool big_txn, void* extra = nullptr);
 
   // effect: Tries to acquire a lock described by this lock request.
   // returns: The return code of locktree::acquire_[write,read]_lock()
@@ -113,14 +115,14 @@ class lock_request {
   int wait(uint64_t wait_time_ms);
   int wait(uint64_t wait_time_ms, uint64_t killed_time_ms,
            int (*killed_callback)(void),
-           void (*lock_wait_callback)(void *, lock_wait_infos *) = nullptr,
-           void *callback_arg = nullptr);
+           void (*lock_wait_callback)(void*, lock_wait_infos*) = nullptr,
+           void* callback_arg = nullptr);
 
   // return: left end-point of the lock range
-  const DBT *get_left_key(void) const;
+  const DBT* get_left_key(void) const;
 
   // return: right end-point of the lock range
-  const DBT *get_right_key(void) const;
+  const DBT* get_right_key(void) const;
 
   // return: the txnid waiting for a lock
   TXNID get_txnid(void) const;
@@ -136,23 +138,22 @@ class lock_request {
   //         up.
   //         The rest remain pending.
   static void retry_all_lock_requests(
-      locktree *lt,
-      void (*lock_wait_callback)(void *, lock_wait_infos *) = nullptr,
-      void *callback_arg = nullptr,
+      locktree* lt,
+      void (*lock_wait_callback)(void*, lock_wait_infos*) = nullptr,
+      void* callback_arg = nullptr,
       void (*after_retry_test_callback)(void) = nullptr);
   static void retry_all_lock_requests_info(
-      lt_lock_request_info *info,
-      void (*lock_wait_callback)(void *, lock_wait_infos *),
-      void *callback_arg);
+      lt_lock_request_info* info,
+      void (*lock_wait_callback)(void*, lock_wait_infos*), void* callback_arg);
 
   void set_start_test_callback(void (*f)(void));
   void set_start_before_pending_test_callback(void (*f)(void));
   void set_retry_test_callback(void (*f)(void));
 
-  void *get_extra(void) const;
+  void* get_extra(void) const;
 
   void kill_waiter(void);
-  static void kill_waiter(locktree *lt, void *extra);
+  static void kill_waiter(locktree* lt, void* extra);
 
  private:
   enum state {
@@ -170,14 +171,14 @@ class lock_request {
   TXNID m_txnid;
   TXNID m_conflicting_txnid;
   uint64_t m_start_time;
-  const DBT *m_left_key;
-  const DBT *m_right_key;
+  const DBT* m_left_key;
+  const DBT* m_right_key;
   DBT m_left_key_copy;
   DBT m_right_key_copy;
 
   // The lock request type and associated locktree
   type m_type;
-  locktree *m_lt;
+  locktree* m_lt;
 
   // If the lock request is in the completed state, then its
   // final return value is stored in m_complete_r
@@ -190,19 +191,19 @@ class lock_request {
 
   // the lock request info state stored in the
   // locktree that this lock request is for.
-  struct lt_lock_request_info *m_info;
+  struct lt_lock_request_info* m_info;
 
-  void *m_extra;
+  void* m_extra;
 
   // effect: tries again to acquire the lock described by this lock request
   // returns: 0 if retrying the request succeeded and is now complete
-  int retry(lock_wait_infos *collector);
+  int retry(lock_wait_infos* collector);
 
   void complete(int complete_r);
 
   // effect: Finds another lock request by txnid.
   // requires: The lock request info mutex is held
-  lock_request *find_lock_request(const TXNID &txnid);
+  lock_request* find_lock_request(const TXNID& txnid);
 
   // effect: Insert this lock request into the locktree's set.
   // requires: the locktree's mutex is held
@@ -216,34 +217,33 @@ class lock_request {
   //         us from getting the lock described by this request.
   // returns: conflicts is populated with the txnid's that this request
   //          is blocked on
-  void get_conflicts(txnid_set *conflicts);
+  void get_conflicts(txnid_set* conflicts);
 
   // effect: Builds a wait-for-graph for this lock request and the given
   // conflict set
-  void build_wait_graph(wfg *wait_graph, const txnid_set &conflicts);
+  void build_wait_graph(wfg* wait_graph, const txnid_set& conflicts);
 
   // returns: True if this lock request is in deadlock with the given conflicts
   // set
-  bool deadlock_exists(const txnid_set &conflicts);
+  bool deadlock_exists(const txnid_set& conflicts);
 
   void copy_keys(void);
 
-  static int find_by_txnid(lock_request *const &request, const TXNID &txnid);
+  static int find_by_txnid(lock_request* const& request, const TXNID& txnid);
 
   // Report list of conflicts to lock wait callback.
-  static void report_waits(lock_wait_infos *wait_conflicts,
-                           void (*lock_wait_callback)(void *,
-                                                      lock_wait_infos *),
-                           void *callback_arg);
-  void add_conflicts_to_waits(txnid_set *conflicts,
-                              lock_wait_infos *wait_conflicts);
+  static void report_waits(lock_wait_infos* wait_conflicts,
+                           void (*lock_wait_callback)(void*, lock_wait_infos*),
+                           void* callback_arg);
+  void add_conflicts_to_waits(txnid_set* conflicts,
+                              lock_wait_infos* wait_conflicts);
 
   void (*m_start_test_callback)(void);
   void (*m_start_before_pending_test_callback)(void);
   void (*m_retry_test_callback)(void);
 
  public:
-  std::function<void(TXNID, bool, const DBT *, const DBT *)> m_deadlock_cb;
+  std::function<void(TXNID, bool, const DBT*, const DBT*)> m_deadlock_cb;
 
   friend class lock_request_unit_test;
 };

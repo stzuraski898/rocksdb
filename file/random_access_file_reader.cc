@@ -10,6 +10,7 @@
 #include "file/random_access_file_reader.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <mutex>
 
 #include "file/file_util.h"

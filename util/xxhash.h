@@ -13,6 +13,8 @@
 #endif  // !defined(XXH_NAMESPACE)
 
 // for FALLTHROUGH_INTENDED, inserted as appropriate
+#include <cstdint>
+
 #include "port/lang.h"
 /* END RocksDB customizations */
 

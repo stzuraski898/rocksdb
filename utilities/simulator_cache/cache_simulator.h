@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <unordered_map>
 
 #include "cache/lru_cache.h"

@@ -9,6 +9,8 @@
 
 #include "db/arena_wrapped_db_iter.h"
 
+#include <cstdint>
+
 #include "memory/arena.h"
 #include "rocksdb/env.h"
 #include "rocksdb/iterator.h"

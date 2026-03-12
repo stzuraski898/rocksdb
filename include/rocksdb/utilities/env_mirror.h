@@ -21,6 +21,7 @@
 #ifndef ROCKSDB_LITE
 
 #include <algorithm>
+#include <cstdint>
 #include <iostream>
 #include <vector>
 

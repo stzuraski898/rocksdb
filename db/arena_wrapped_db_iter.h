@@ -10,6 +10,7 @@
 #pragma once
 #include <stdint.h>
 
+#include <cstdint>
 #include <string>
 
 #include "db/db_impl/db_impl.h"

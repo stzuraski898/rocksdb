@@ -10,6 +10,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <string>
@@ -417,7 +418,7 @@ class InternalStats {
     explicit CompactionStatsFull() : stats(), penultimate_level_stats() {}
 
     explicit CompactionStatsFull(CompactionReason reason, int c)
-        : stats(reason, c), penultimate_level_stats(reason, c){};
+        : stats(reason, c), penultimate_level_stats(reason, c) {};
 
     uint64_t TotalBytesWritten() const {
       uint64_t bytes_written = stats.bytes_written + stats.bytes_written_blob;
@@ -935,17 +936,17 @@ class InternalStats {
     bool has_penultimate_level_output = false;
     CompactionStats penultimate_level_stats;
 
-    explicit CompactionStatsFull(){};
+    explicit CompactionStatsFull() {};
 
-    explicit CompactionStatsFull(CompactionReason /*reason*/, int /*c*/){};
+    explicit CompactionStatsFull(CompactionReason /*reason*/, int /*c*/) {};
 
     uint64_t TotalBytesWritten() const { return 0; }
 
     uint64_t DroppedRecords() { return 0; }
 
-    void SetMicros(uint64_t /*val*/){};
+    void SetMicros(uint64_t /*val*/) {};
 
-    void AddCpuMicros(uint64_t /*val*/){};
+    void AddCpuMicros(uint64_t /*val*/) {};
   };
 
   void AddCompactionStats(int /*level*/, Env::Priority /*thread_pri*/,

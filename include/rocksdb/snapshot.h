@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "rocksdb/types.h"
 
 namespace ROCKSDB_NAMESPACE {

@@ -9,6 +9,8 @@
 
 #ifndef NDEBUG
 
+#include <cstdint>
+
 #include "db/column_family.h"
 #include "db/db_impl/db_impl.h"
 #include "db/error_handler.h"

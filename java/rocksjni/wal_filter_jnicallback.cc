@@ -8,6 +8,8 @@
 
 #include "rocksjni/wal_filter_jnicallback.h"
 
+#include <cstdint>
+
 #include "rocksjni/cplusplus_to_java_convert.h"
 #include "rocksjni/portal.h"
 

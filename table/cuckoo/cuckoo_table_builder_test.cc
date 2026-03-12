@@ -7,6 +7,7 @@
 
 #include "table/cuckoo/cuckoo_table_builder.h"
 
+#include <cstdint>
 #include <map>
 #include <string>
 #include <utility>

@@ -8,6 +8,8 @@
 
 #include "rocksjni/trace_writer_jnicallback.h"
 
+#include <cstdint>
+
 #include "rocksjni/portal.h"
 
 namespace ROCKSDB_NAMESPACE {

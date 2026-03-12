@@ -8,6 +8,7 @@
 #include "db/write_callback.h"
 
 #include <atomic>
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <utility>

@@ -11,6 +11,7 @@
 
 #include "rocksdb/c.h"
 
+#include <cstdint>
 #include <cstdlib>
 #include <map>
 #include <unordered_set>

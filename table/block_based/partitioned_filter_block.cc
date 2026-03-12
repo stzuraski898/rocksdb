@@ -5,6 +5,7 @@
 
 #include "table/block_based/partitioned_filter_block.h"
 
+#include <cstdint>
 #include <utility>
 
 #include "block_type.h"

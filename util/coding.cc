@@ -10,6 +10,7 @@
 #include "util/coding.h"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "rocksdb/slice.h"
 #include "rocksdb/slice_transform.h"

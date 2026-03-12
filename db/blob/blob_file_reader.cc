@@ -6,6 +6,7 @@
 #include "db/blob/blob_file_reader.h"
 
 #include <cassert>
+#include <cstdint>
 #include <string>
 
 #include "db/blob/blob_contents.h"

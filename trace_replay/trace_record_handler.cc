@@ -5,6 +5,8 @@
 
 #include "trace_replay/trace_record_handler.h"
 
+#include <cstdint>
+
 #include "rocksdb/iterator.h"
 #include "rocksdb/trace_record_result.h"
 #include "rocksdb/write_batch.h"

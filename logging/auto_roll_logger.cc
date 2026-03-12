@@ -6,6 +6,7 @@
 #include "logging/auto_roll_logger.h"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "file/filename.h"
 #include "logging/logging.h"

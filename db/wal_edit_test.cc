@@ -5,6 +5,8 @@
 
 #include "db/wal_edit.h"
 
+#include <cstdint>
+
 #include "db/db_test_util.h"
 #include "file/file_util.h"
 #include "port/port.h"

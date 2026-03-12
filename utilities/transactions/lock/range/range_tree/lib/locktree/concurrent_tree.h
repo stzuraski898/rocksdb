@@ -53,6 +53,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #pragma once
 
+#include <cstdint>
+
 #include "../ft/comparator.h"
 #include "keyrange.h"
 #include "treenode.h"
@@ -89,13 +91,13 @@ class concurrent_tree {
     // There are two valid sequences of calls:
     //  - prepare, acquire, [operations], release
     //  - prepare, [operations],release
-    void prepare(concurrent_tree *tree);
+    void prepare(concurrent_tree* tree);
 
     // requires: the locked keyrange was prepare()'d
     // effect: acquire a locked keyrange over the given concurrent_tree.
     //         the locked keyrange represents the range of keys overlapped
     //         by the given range
-    void acquire(const keyrange &range);
+    void acquire(const keyrange& range);
 
     // effect: releases a locked keyrange and the mutex it holds
     void release(void);
@@ -104,7 +106,7 @@ class concurrent_tree {
     //         calling function->fn() on each node's keyrange and txnid
     //         until there are no more or the function returns false
     template <class F>
-    void iterate(F *function) const {
+    void iterate(F* function) const {
       // if the subtree is non-empty, traverse it by calling the given
       // function on each range, txnid pair found that overlaps.
       if (!m_subtree->is_empty()) {
@@ -115,12 +117,12 @@ class concurrent_tree {
     // Adds another owner to the lock on the specified keyrange.
     // requires: the keyrange contains one treenode whose bounds are
     //           exactly equal to the specifed range (no sub/supersets)
-    bool add_shared_owner(const keyrange &range, TXNID new_owner);
+    bool add_shared_owner(const keyrange& range, TXNID new_owner);
 
     // inserts the given range into the tree, with an associated txnid.
     // requires: range does not overlap with anything in this locked_keyrange
     // rationale: caller is responsible for only inserting unique ranges
-    void insert(const keyrange &range, TXNID txnid, bool is_shared);
+    void insert(const keyrange& range, TXNID txnid, bool is_shared);
 
     // effect: removes the given range from the tree.
     //         - txnid=TXNID_ANY means remove the range no matter what its
@@ -130,7 +132,7 @@ class concurrent_tree {
     //           in the tree)
     // requires: range exists exactly in this locked_keyrange
     // rationale: caller is responsible for only removing existing ranges
-    void remove(const keyrange &range, TXNID txnid);
+    void remove(const keyrange& range, TXNID txnid);
 
     // effect: removes all of the keys represented by this locked keyrange
     // rationale: we'd like a fast way to empty out a tree
@@ -138,19 +140,19 @@ class concurrent_tree {
 
    private:
     // the concurrent tree this locked keyrange is for
-    concurrent_tree *m_tree;
+    concurrent_tree* m_tree;
 
     // the range of keys this locked keyrange represents
     keyrange m_range;
 
     // the subtree under which all overlapping ranges exist
-    treenode *m_subtree;
+    treenode* m_subtree;
 
     friend class concurrent_tree_unit_test;
   };
 
   // effect: initialize the tree to an empty state
-  void create(const comparator *cmp);
+  void create(const comparator* cmp);
 
   // effect: destroy the tree.
   // requires: tree is empty

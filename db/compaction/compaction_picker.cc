@@ -10,6 +10,7 @@
 #include "db/compaction/compaction_picker.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <limits>
 #include <queue>
 #include <string>

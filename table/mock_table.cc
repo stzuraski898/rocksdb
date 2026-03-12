@@ -5,6 +5,8 @@
 
 #include "table/mock_table.h"
 
+#include <cstdint>
+
 #include "db/dbformat.h"
 #include "env/composite_env_wrapper.h"
 #include "file/random_access_file_reader.h"

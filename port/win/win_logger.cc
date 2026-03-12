@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cstdint>
 
 #include "monitoring/iostats_context_imp.h"
 #include "port/sys_time.h"

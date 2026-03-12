@@ -12,6 +12,7 @@
 #include <assert.h>
 
 #include <cinttypes>
+#include <cstdint>
 #include <list>
 #include <string>
 #include <unordered_map>

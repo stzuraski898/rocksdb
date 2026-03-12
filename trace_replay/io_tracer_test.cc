@@ -5,6 +5,8 @@
 
 #include "trace_replay/io_tracer.h"
 
+#include <cstdint>
+
 #include "rocksdb/db.h"
 #include "rocksdb/env.h"
 #include "rocksdb/status.h"

@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "monitoring/statistics.h"
 #include "port/port.h"
 #include "rocksdb/statistics.h"

@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <cstdint>
 #include <limits>
 #include <queue>
 #include <string>

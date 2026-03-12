@@ -5,6 +5,8 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
+
 #include "file/filename.h"
 #include "logging/logging.h"
 #include "util/cast_util.h"

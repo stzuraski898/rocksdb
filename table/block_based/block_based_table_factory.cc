@@ -12,6 +12,7 @@
 #include <stdint.h>
 
 #include <cinttypes>
+#include <cstdint>
 #include <memory>
 #include <string>
 

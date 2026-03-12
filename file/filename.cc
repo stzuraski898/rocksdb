@@ -12,6 +12,7 @@
 #include <stdio.h>
 
 #include <cinttypes>
+#include <cstdint>
 #include <vector>
 
 #include "file/writable_file_writer.h"

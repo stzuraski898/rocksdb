@@ -9,6 +9,7 @@
 
 #include "db/compaction/compaction_picker_level.h"
 
+#include <cstdint>
 #include <string>
 #include <utility>
 #include <vector>

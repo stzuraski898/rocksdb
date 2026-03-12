@@ -9,6 +9,7 @@
 
 #include "util/file_checksum_helper.h"
 
+#include <cstdint>
 #include <unordered_set>
 
 #include "db/log_reader.h"

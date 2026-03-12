@@ -8,6 +8,8 @@
 
 #include "rocksdb/utilities/env_mirror.h"
 
+#include <cstdint>
+
 #include "env/mock_env.h"
 #include "test_util/testharness.h"
 

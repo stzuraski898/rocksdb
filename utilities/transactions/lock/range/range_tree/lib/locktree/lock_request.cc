@@ -55,6 +55,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #include "lock_request.h"
 
+#include <cstdint>
+
 #include "../portability/toku_race_tools.h"
 #include "../portability/txn_subst.h"
 #include "../util/dbt.h"
@@ -99,9 +101,9 @@ void lock_request::destroy(void) {
 }
 
 // set the lock request parameters. this API allows a lock request to be reused.
-void lock_request::set(locktree *lt, TXNID txnid, const DBT *left_key,
-                       const DBT *right_key, lock_request::type lock_type,
-                       bool big_txn, void *extra) {
+void lock_request::set(locktree* lt, TXNID txnid, const DBT* left_key,
+                       const DBT* right_key, lock_request::type lock_type,
+                       bool big_txn, void* extra) {
   invariant(m_state != state::PENDING);
   m_lt = lt;
 
@@ -131,7 +133,7 @@ void lock_request::copy_keys() {
 }
 
 // what are the conflicts for this pending lock request?
-void lock_request::get_conflicts(txnid_set *conflicts) {
+void lock_request::get_conflicts(txnid_set* conflicts) {
   invariant(m_state == state::PENDING);
   const bool is_write_request = m_type == type::WRITE;
   m_lt->get_conflicts(is_write_request, m_txnid, m_left_key, m_right_key,
@@ -142,12 +144,12 @@ void lock_request::get_conflicts(txnid_set *conflicts) {
 // for each transaction B that blocks A's lock request
 //     if B is blocked then
 //         add (A,T) to the WFG and if B is new, fill in the WFG from B
-void lock_request::build_wait_graph(wfg *wait_graph,
-                                    const txnid_set &conflicts) {
+void lock_request::build_wait_graph(wfg* wait_graph,
+                                    const txnid_set& conflicts) {
   uint32_t num_conflicts = conflicts.size();
   for (uint32_t i = 0; i < num_conflicts; i++) {
     TXNID conflicting_txnid = conflicts.get(i);
-    lock_request *conflicting_request = find_lock_request(conflicting_txnid);
+    lock_request* conflicting_request = find_lock_request(conflicting_txnid);
     invariant(conflicting_txnid != m_txnid);
     invariant(conflicting_request != this);
     if (conflicting_request) {
@@ -168,7 +170,7 @@ void lock_request::build_wait_graph(wfg *wait_graph,
 
 // returns: true if the current set of lock requests contains
 //          a deadlock, false otherwise.
-bool lock_request::deadlock_exists(const txnid_set &conflicts) {
+bool lock_request::deadlock_exists(const txnid_set& conflicts) {
   wfg wait_graph;
   wait_graph.create();
 
@@ -177,7 +179,7 @@ bool lock_request::deadlock_exists(const txnid_set &conflicts) {
   std::function<void(TXNID)> reporter;
   if (m_deadlock_cb) {
     reporter = [this](TXNID a) {
-      lock_request *req = find_lock_request(a);
+      lock_request* req = find_lock_request(a);
       if (req) {
         m_deadlock_cb(req->m_txnid, (req->m_type == lock_request::WRITE),
                       req->m_left_key, req->m_right_key);
@@ -240,8 +242,8 @@ int lock_request::wait(uint64_t wait_time_ms) {
 
 int lock_request::wait(uint64_t wait_time_ms, uint64_t killed_time_ms,
                        int (*killed_callback)(void),
-                       void (*lock_wait_callback)(void *, lock_wait_infos *),
-                       void *callback_arg) {
+                       void (*lock_wait_callback)(void*, lock_wait_infos*),
+                       void* callback_arg) {
   uint64_t t_now = toku_current_time_microsec();
   uint64_t t_start = t_now;
   uint64_t t_end = t_start + wait_time_ms * 1000;
@@ -311,9 +313,9 @@ void lock_request::complete(int complete_r) {
   m_state = state::COMPLETE;
 }
 
-const DBT *lock_request::get_left_key(void) const { return m_left_key; }
+const DBT* lock_request::get_left_key(void) const { return m_left_key; }
 
-const DBT *lock_request::get_right_key(void) const { return m_right_key; }
+const DBT* lock_request::get_right_key(void) const { return m_right_key; }
 
 TXNID lock_request::get_txnid(void) const { return m_txnid; }
 
@@ -323,7 +325,7 @@ TXNID lock_request::get_conflicting_txnid(void) const {
   return m_conflicting_txnid;
 }
 
-int lock_request::retry(lock_wait_infos *conflicts_collector) {
+int lock_request::retry(lock_wait_infos* conflicts_collector) {
   invariant(m_state == state::PENDING);
   int r;
   txnid_set conflicts;
@@ -354,9 +356,9 @@ int lock_request::retry(lock_wait_infos *conflicts_collector) {
 }
 
 void lock_request::retry_all_lock_requests(
-    locktree *lt, void (*lock_wait_callback)(void *, lock_wait_infos *),
-    void *callback_arg, void (*after_retry_all_test_callback)(void)) {
-  lt_lock_request_info *info = lt->get_lock_request_info();
+    locktree* lt, void (*lock_wait_callback)(void*, lock_wait_infos*),
+    void* callback_arg, void (*after_retry_all_test_callback)(void)) {
+  lt_lock_request_info* info = lt->get_lock_request_info();
 
   // if there are no pending lock requests than there is nothing to do
   // the unlocked data race on pending_is_empty is OK since lock requests
@@ -394,13 +396,13 @@ void lock_request::retry_all_lock_requests(
 }
 
 void lock_request::retry_all_lock_requests_info(
-    lt_lock_request_info *info,
-    void (*lock_wait_callback)(void *, lock_wait_infos *), void *callback_arg) {
+    lt_lock_request_info* info,
+    void (*lock_wait_callback)(void*, lock_wait_infos*), void* callback_arg) {
   toku_external_mutex_lock(&info->mutex);
   // retry all of the pending lock requests.
   lock_wait_infos conflicts_collector;
   for (uint32_t i = 0; i < info->pending_lock_requests.size();) {
-    lock_request *request;
+    lock_request* request;
     int r = info->pending_lock_requests.fetch(i, &request);
     invariant_zero(r);
 
@@ -423,8 +425,8 @@ void lock_request::retry_all_lock_requests_info(
   toku_external_mutex_unlock(&info->mutex);
 }
 
-void lock_request::add_conflicts_to_waits(txnid_set *conflicts,
-                                          lock_wait_infos *wait_conflicts) {
+void lock_request::add_conflicts_to_waits(txnid_set* conflicts,
+                                          lock_wait_infos* wait_conflicts) {
   wait_conflicts->push_back({m_lt, get_txnid(), m_extra, {}});
   uint32_t num_conflicts = conflicts->size();
   for (uint32_t i = 0; i < num_conflicts; i++) {
@@ -432,14 +434,14 @@ void lock_request::add_conflicts_to_waits(txnid_set *conflicts,
   }
 }
 
-void lock_request::report_waits(lock_wait_infos *wait_conflicts,
-                                void (*lock_wait_callback)(void *,
-                                                           lock_wait_infos *),
-                                void *callback_arg) {
+void lock_request::report_waits(lock_wait_infos* wait_conflicts,
+                                void (*lock_wait_callback)(void*,
+                                                           lock_wait_infos*),
+                                void* callback_arg) {
   if (lock_wait_callback) (*lock_wait_callback)(callback_arg, wait_conflicts);
 }
 
-void *lock_request::get_extra(void) const { return m_extra; }
+void* lock_request::get_extra(void) const { return m_extra; }
 
 void lock_request::kill_waiter(void) {
   remove_from_lock_requests();
@@ -447,11 +449,11 @@ void lock_request::kill_waiter(void) {
   toku_external_cond_broadcast(&m_wait_cond);
 }
 
-void lock_request::kill_waiter(locktree *lt, void *extra) {
-  lt_lock_request_info *info = lt->get_lock_request_info();
+void lock_request::kill_waiter(locktree* lt, void* extra) {
+  lt_lock_request_info* info = lt->get_lock_request_info();
   toku_external_mutex_lock(&info->mutex);
   for (uint32_t i = 0; i < info->pending_lock_requests.size(); i++) {
-    lock_request *request;
+    lock_request* request;
     int r = info->pending_lock_requests.fetch(i, &request);
     if (r == 0 && request->get_extra() == extra) {
       request->kill_waiter();
@@ -462,8 +464,8 @@ void lock_request::kill_waiter(locktree *lt, void *extra) {
 }
 
 // find another lock request by txnid. must hold the mutex.
-lock_request *lock_request::find_lock_request(const TXNID &txnid) {
-  lock_request *request;
+lock_request* lock_request::find_lock_request(const TXNID& txnid) {
+  lock_request* request;
   int r = m_info->pending_lock_requests.find_zero<TXNID, find_by_txnid>(
       txnid, &request, nullptr);
   if (r != 0) {
@@ -475,7 +477,7 @@ lock_request *lock_request::find_lock_request(const TXNID &txnid) {
 // insert this lock request into the locktree's set. must hold the mutex.
 void lock_request::insert_into_lock_requests(void) {
   uint32_t idx;
-  lock_request *request;
+  lock_request* request;
   int r = m_info->pending_lock_requests.find_zero<TXNID, find_by_txnid>(
       m_txnid, &request, &idx);
   invariant(r == DB_NOTFOUND);
@@ -487,7 +489,7 @@ void lock_request::insert_into_lock_requests(void) {
 // remove this lock request from the locktree's set. must hold the mutex.
 void lock_request::remove_from_lock_requests(void) {
   uint32_t idx;
-  lock_request *request;
+  lock_request* request;
   int r = m_info->pending_lock_requests.find_zero<TXNID, find_by_txnid>(
       m_txnid, &request, &idx);
   invariant_zero(r);
@@ -498,8 +500,8 @@ void lock_request::remove_from_lock_requests(void) {
     m_info->pending_is_empty = true;
 }
 
-int lock_request::find_by_txnid(lock_request *const &request,
-                                const TXNID &txnid) {
+int lock_request::find_by_txnid(lock_request* const& request,
+                                const TXNID& txnid) {
   TXNID request_txnid = request->m_txnid;
   if (request_txnid < txnid) {
     return -1;

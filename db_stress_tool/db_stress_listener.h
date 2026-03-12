@@ -6,6 +6,7 @@
 #ifdef GFLAGS
 #pragma once
 
+#include <cstdint>
 #include <mutex>
 #include <unordered_set>
 

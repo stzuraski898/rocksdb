@@ -5,6 +5,8 @@
 
 #include "db/blob/blob_fetcher.h"
 
+#include <cstdint>
+
 #include "db/version_set.h"
 
 namespace ROCKSDB_NAMESPACE {

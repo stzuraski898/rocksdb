@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <cstdint>
 #include <numeric>
 #include <random>
 #include <string>

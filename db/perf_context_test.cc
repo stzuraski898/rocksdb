@@ -6,6 +6,7 @@
 #include "rocksdb/perf_context.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <iostream>
 #include <thread>
 #include <vector>

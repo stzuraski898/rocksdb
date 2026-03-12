@@ -5,6 +5,8 @@
 
 #include "db/event_helpers.h"
 
+#include <cstdint>
+
 #include "rocksdb/convenience.h"
 #include "rocksdb/listener.h"
 #include "rocksdb/utilities/customizable_util.h"

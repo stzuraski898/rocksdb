@@ -3,6 +3,7 @@
 //
 #pragma once
 
+#include <cstdint>
 #include <set>
 
 #include "../util/omt.h"

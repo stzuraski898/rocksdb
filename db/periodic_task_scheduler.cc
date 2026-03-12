@@ -6,6 +6,8 @@
 
 #include "db/periodic_task_scheduler.h"
 
+#include <cstdint>
+
 #include "rocksdb/system_clock.h"
 
 #ifndef ROCKSDB_LITE

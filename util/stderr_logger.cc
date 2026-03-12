@@ -6,6 +6,8 @@
 
 #include "util/stderr_logger.h"
 
+#include <cstdint>
+
 #include "port/sys_time.h"
 
 namespace ROCKSDB_NAMESPACE {

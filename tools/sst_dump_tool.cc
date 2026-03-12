@@ -8,6 +8,7 @@
 #include "rocksdb/sst_dump_tool.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <iostream>
 
 #include "options/options_helper.h"

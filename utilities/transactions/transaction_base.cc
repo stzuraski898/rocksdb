@@ -8,6 +8,7 @@
 #include "utilities/transactions/transaction_base.h"
 
 #include <cinttypes>
+#include <cstdint>
 
 #include "db/column_family.h"
 #include "db/db_impl/db_impl.h"

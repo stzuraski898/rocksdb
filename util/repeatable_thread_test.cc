@@ -6,6 +6,7 @@
 #include "util/repeatable_thread.h"
 
 #include <atomic>
+#include <cstdint>
 #include <memory>
 
 #include "db/db_test_util.h"

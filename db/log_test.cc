@@ -7,6 +7,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file. See the AUTHORS file for names of contributors.
 
+#include <cstdint>
+
 #include "db/log_reader.h"
 #include "db/log_writer.h"
 #include "file/sequence_file_reader.h"

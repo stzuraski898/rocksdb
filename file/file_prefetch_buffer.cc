@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cstdint>
 
 #include "file/random_access_file_reader.h"
 #include "monitoring/histogram.h"

@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <thread>
 
 #include "rocksdb/options.h"

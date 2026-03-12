@@ -11,6 +11,7 @@
 
 #include <stdlib.h>
 
+#include <cstdint>
 #include <map>
 #include <string>
 #include <vector>

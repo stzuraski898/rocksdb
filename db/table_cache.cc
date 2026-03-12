@@ -9,6 +9,8 @@
 
 #include "db/table_cache.h"
 
+#include <cstdint>
+
 #include "db/dbformat.h"
 #include "db/range_tombstone_fragmenter.h"
 #include "db/snapshot_impl.h"

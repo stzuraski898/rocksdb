@@ -5,6 +5,7 @@
 
 #include "db/table_properties_collector.h"
 
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <string>

@@ -6,6 +6,8 @@
 #ifndef ROCKSDB_LITE
 #include "table/adaptive/adaptive_table_factory.h"
 
+#include <cstdint>
+
 #include "port/port.h"
 #include "table/format.h"
 #include "table/table_builder.h"

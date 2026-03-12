@@ -9,6 +9,7 @@
 
 #include "rocksdb/utilities/option_change_migration.h"
 
+#include <cstdint>
 #include <set>
 
 #include "db/db_test_util.h"

@@ -57,6 +57,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #include <memory.h>
 
+#include <cstdint>
+
 #include "../portability/toku_pthread.h"
 #include "../portability/toku_time.h"
 #include "../util/growable_array.h"
@@ -77,8 +79,8 @@ namespace toku {
 // but does nothing based on the value of the reference count - it is
 // up to the user of the locktree to destroy it when it sees fit.
 
-void locktree::create(locktree_manager *mgr, DICTIONARY_ID dict_id,
-                      const comparator &cmp,
+void locktree::create(locktree_manager* mgr, DICTIONARY_ID dict_id,
+                      const comparator& cmp,
                       toku_external_mutex_factory_t mutex_factory) {
   m_mgr = mgr;
   m_dict_id = dict_id;
@@ -96,7 +98,7 @@ void locktree::create(locktree_manager *mgr, DICTIONARY_ID dict_id,
   m_sto_end_early_count = 0;
   m_sto_end_early_time = 0;
 
-  m_escalation_barrier = [](const DBT *, const DBT *, void *) -> bool {
+  m_escalation_barrier = [](const DBT*, const DBT*, void*) -> bool {
     return false;
   };
 
@@ -104,7 +106,7 @@ void locktree::create(locktree_manager *mgr, DICTIONARY_ID dict_id,
 }
 
 void locktree::set_escalation_barrier_func(
-    lt_escalation_barrier_check_func func, void *extra) {
+    lt_escalation_barrier_check_func func, void* extra) {
   m_escalation_barrier = func;
   m_escalation_barrier_arg = extra;
 }
@@ -157,7 +159,7 @@ struct row_lock {
   keyrange range;
   TXNID txnid;
   bool is_shared;
-  TxnidVector *owners;
+  TxnidVector* owners;
 };
 
 // iterate over a locked keyrange and copy out all of the data,
@@ -165,12 +167,12 @@ struct row_lock {
 // caller does not own the range inside the returned row locks,
 // so remove from the tree with care using them as keys.
 static void iterate_and_get_overlapping_row_locks(
-    const concurrent_tree::locked_keyrange *lkr,
-    GrowableArray<row_lock> *row_locks) {
+    const concurrent_tree::locked_keyrange* lkr,
+    GrowableArray<row_lock>* row_locks) {
   struct copy_fn_obj {
-    GrowableArray<row_lock> *row_locks;
-    bool fn(const keyrange &range, TXNID txnid, bool is_shared,
-            TxnidVector *owners) {
+    GrowableArray<row_lock>* row_locks;
+    bool fn(const keyrange& range, TXNID txnid, bool is_shared,
+            TxnidVector* owners) {
       row_lock lock = {.range = range,
                        .txnid = txnid,
                        .is_shared = is_shared,
@@ -187,8 +189,8 @@ static void iterate_and_get_overlapping_row_locks(
 // which txnids are conflicting, and store them in the conflicts
 // set, if given.
 static bool determine_conflicting_txnids(
-    const GrowableArray<row_lock> &row_locks, const TXNID &txnid,
-    txnid_set *conflicts) {
+    const GrowableArray<row_lock>& row_locks, const TXNID& txnid,
+    txnid_set* conflicts) {
   bool conflicts_exist = false;
   const size_t num_overlaps = row_locks.get_size();
   for (size_t i = 0; i < num_overlaps; i++) {
@@ -212,16 +214,16 @@ static bool determine_conflicting_txnids(
 }
 
 // how much memory does a row lock take up in a concurrent tree?
-static uint64_t row_lock_size_in_tree(const row_lock &lock) {
+static uint64_t row_lock_size_in_tree(const row_lock& lock) {
   const uint64_t overhead = concurrent_tree::get_insertion_memory_overhead();
   return lock.range.get_memory_size() + overhead;
 }
 
 // remove and destroy the given row lock from the locked keyrange,
 // then notify the memory tracker of the newly freed lock.
-static void remove_row_lock_from_tree(concurrent_tree::locked_keyrange *lkr,
-                                      const row_lock &lock, TXNID txnid,
-                                      locktree_manager *mgr) {
+static void remove_row_lock_from_tree(concurrent_tree::locked_keyrange* lkr,
+                                      const row_lock& lock, TXNID txnid,
+                                      locktree_manager* mgr) {
   const uint64_t mem_released = row_lock_size_in_tree(lock);
   lkr->remove(lock.range, txnid);
   if (mgr != nullptr) {
@@ -231,9 +233,9 @@ static void remove_row_lock_from_tree(concurrent_tree::locked_keyrange *lkr,
 
 // insert a row lock into the locked keyrange, then notify
 // the memory tracker of this newly acquired lock.
-static void insert_row_lock_into_tree(concurrent_tree::locked_keyrange *lkr,
-                                      const row_lock &lock,
-                                      locktree_manager *mgr) {
+static void insert_row_lock_into_tree(concurrent_tree::locked_keyrange* lkr,
+                                      const row_lock& lock,
+                                      locktree_manager* mgr) {
   uint64_t mem_used = row_lock_size_in_tree(lock);
   lkr->insert(lock.range, lock.txnid, lock.is_shared);
   if (mgr != nullptr) {
@@ -247,7 +249,7 @@ void locktree::sto_begin(TXNID txnid) {
   m_sto_txnid = txnid;
 }
 
-void locktree::sto_append(const DBT *left_key, const DBT *right_key,
+void locktree::sto_append(const DBT* left_key, const DBT* right_key,
                           bool is_write_request) {
   uint64_t buffer_mem, delta;
 
@@ -274,13 +276,13 @@ void locktree::sto_end(void) {
   m_sto_txnid = TXNID_NONE;
 }
 
-void locktree::sto_end_early_no_accounting(void *prepared_lkr) {
+void locktree::sto_end_early_no_accounting(void* prepared_lkr) {
   sto_migrate_buffer_ranges_to_tree(prepared_lkr);
   sto_end();
   toku_unsafe_set(m_sto_score, 0);
 }
 
-void locktree::sto_end_early(void *prepared_lkr) {
+void locktree::sto_end_early(void* prepared_lkr) {
   m_sto_end_early_count++;
 
   tokutime_t t0 = toku_time_now();
@@ -290,7 +292,7 @@ void locktree::sto_end_early(void *prepared_lkr) {
   m_sto_end_early_time += (t1 - t0);
 }
 
-void locktree::sto_migrate_buffer_ranges_to_tree(void *prepared_lkr) {
+void locktree::sto_migrate_buffer_ranges_to_tree(void* prepared_lkr) {
   // There should be something to migrate, and nothing in the rangetree.
   invariant(!m_sto_buffer.is_empty());
   invariant(m_rangetree->is_empty());
@@ -315,9 +317,9 @@ void locktree::sto_migrate_buffer_ranges_to_tree(void *prepared_lkr) {
   // Iterate the newly created rangetree and insert each range into the
   // locktree's rangetree, on behalf of the old single txnid.
   struct migrate_fn_obj {
-    concurrent_tree::locked_keyrange *dst_lkr;
-    bool fn(const keyrange &range, TXNID txnid, bool is_shared,
-            TxnidVector *owners) {
+    concurrent_tree::locked_keyrange* dst_lkr;
+    bool fn(const keyrange& range, TXNID txnid, bool is_shared,
+            TxnidVector* owners) {
       // There can't be multiple owners in STO mode
       invariant_zero(owners);
       dst_lkr->insert(range, txnid, is_shared);
@@ -325,7 +327,7 @@ void locktree::sto_migrate_buffer_ranges_to_tree(void *prepared_lkr) {
     }
   } migrate_fn;
   migrate_fn.dst_lkr =
-      static_cast<concurrent_tree::locked_keyrange *>(prepared_lkr);
+      static_cast<concurrent_tree::locked_keyrange*>(prepared_lkr);
   sto_lkr.prepare(&sto_rangetree);
   sto_lkr.iterate(&migrate_fn);
   sto_lkr.remove_all();
@@ -334,8 +336,8 @@ void locktree::sto_migrate_buffer_ranges_to_tree(void *prepared_lkr) {
   invariant(!m_rangetree->is_empty());
 }
 
-bool locktree::sto_try_acquire(void *prepared_lkr, TXNID txnid,
-                               const DBT *left_key, const DBT *right_key,
+bool locktree::sto_try_acquire(void* prepared_lkr, TXNID txnid,
+                               const DBT* left_key, const DBT* right_key,
                                bool is_write_request) {
   if (m_rangetree->is_empty() && m_sto_buffer.is_empty() &&
       toku_unsafe_fetch(m_sto_score) >= STO_SCORE_THRESHOLD) {
@@ -375,18 +377,18 @@ bool locktree::sto_try_acquire(void *prepared_lkr, TXNID txnid,
          false - Otherwise
 */
 static bool iterate_and_get_overlapping_row_locks2(
-    const concurrent_tree::locked_keyrange *lkr, const DBT *left_key,
-    const DBT *right_key, comparator *cmp, TXNID,
-    GrowableArray<row_lock> *row_locks) {
+    const concurrent_tree::locked_keyrange* lkr, const DBT* left_key,
+    const DBT* right_key, comparator* cmp, TXNID,
+    GrowableArray<row_lock>* row_locks) {
   struct copy_fn_obj {
-    GrowableArray<row_lock> *row_locks;
+    GrowableArray<row_lock>* row_locks;
     bool first_call = true;
     bool matching_lock_found = false;
     const DBT *left_key, *right_key;
-    comparator *cmp;
+    comparator* cmp;
 
-    bool fn(const keyrange &range, TXNID txnid, bool is_shared,
-            TxnidVector *owners) {
+    bool fn(const keyrange& range, TXNID txnid, bool is_shared,
+            TxnidVector* owners) {
       if (first_call) {
         first_call = false;
         if (is_shared && !(*cmp)(left_key, range.get_left_key()) &&
@@ -417,17 +419,17 @@ static bool iterate_and_get_overlapping_row_locks2(
 // try to acquire a lock and consolidate it with existing locks if possible
 // param: lkr, a prepared locked keyrange
 // return: 0 on success, DB_LOCK_NOTGRANTED if conflicting locks exist.
-int locktree::acquire_lock_consolidated(void *prepared_lkr, TXNID txnid,
-                                        const DBT *left_key,
-                                        const DBT *right_key,
+int locktree::acquire_lock_consolidated(void* prepared_lkr, TXNID txnid,
+                                        const DBT* left_key,
+                                        const DBT* right_key,
                                         bool is_write_request,
-                                        txnid_set *conflicts) {
+                                        txnid_set* conflicts) {
   int r = 0;
-  concurrent_tree::locked_keyrange *lkr;
+  concurrent_tree::locked_keyrange* lkr;
 
   keyrange requested_range;
   requested_range.create(left_key, right_key);
-  lkr = static_cast<concurrent_tree::locked_keyrange *>(prepared_lkr);
+  lkr = static_cast<concurrent_tree::locked_keyrange*>(prepared_lkr);
   lkr->acquire(requested_range);
 
   // copy out the set of overlapping row locks.
@@ -506,8 +508,8 @@ int locktree::acquire_lock_consolidated(void *prepared_lkr, TXNID txnid,
 // return 0. otherwise, populate the conflicts txnid_set with the set of
 // transactions that conflict with this request.
 int locktree::acquire_lock(bool is_write_request, TXNID txnid,
-                           const DBT *left_key, const DBT *right_key,
-                           txnid_set *conflicts) {
+                           const DBT* left_key, const DBT* right_key,
+                           txnid_set* conflicts) {
   int r = 0;
 
   // we are only supporting write locks for simplicity
@@ -531,8 +533,8 @@ int locktree::acquire_lock(bool is_write_request, TXNID txnid,
 }
 
 int locktree::try_acquire_lock(bool is_write_request, TXNID txnid,
-                               const DBT *left_key, const DBT *right_key,
-                               txnid_set *conflicts, bool big_txn) {
+                               const DBT* left_key, const DBT* right_key,
+                               txnid_set* conflicts, bool big_txn) {
   // All ranges in the locktree must have left endpoints <= right endpoints.
   // Range comparisons rely on this fact, so we make a paranoid invariant here.
   paranoid_invariant(m_cmp(left_key, right_key) <= 0);
@@ -544,22 +546,22 @@ int locktree::try_acquire_lock(bool is_write_request, TXNID txnid,
 }
 
 // the locktree silently upgrades read locks to write locks for simplicity
-int locktree::acquire_read_lock(TXNID txnid, const DBT *left_key,
-                                const DBT *right_key, txnid_set *conflicts,
+int locktree::acquire_read_lock(TXNID txnid, const DBT* left_key,
+                                const DBT* right_key, txnid_set* conflicts,
                                 bool big_txn) {
   return try_acquire_lock(false, txnid, left_key, right_key, conflicts,
                           big_txn);
 }
 
-int locktree::acquire_write_lock(TXNID txnid, const DBT *left_key,
-                                 const DBT *right_key, txnid_set *conflicts,
+int locktree::acquire_write_lock(TXNID txnid, const DBT* left_key,
+                                 const DBT* right_key, txnid_set* conflicts,
                                  bool big_txn) {
   return try_acquire_lock(true, txnid, left_key, right_key, conflicts, big_txn);
 }
 
 // typedef void (*dump_callback)(void *cdata, const DBT *left, const DBT *right,
 // TXNID txnid);
-void locktree::dump_locks(void *cdata, dump_callback cb) {
+void locktree::dump_locks(void* cdata, dump_callback cb) {
   concurrent_tree::locked_keyrange lkr;
   keyrange range;
   range.create(toku_dbt_negative_infinity(), toku_dbt_positive_infinity());
@@ -595,8 +597,8 @@ void locktree::dump_locks(void *cdata, dump_callback cb) {
 }
 
 void locktree::get_conflicts(bool is_write_request, TXNID txnid,
-                             const DBT *left_key, const DBT *right_key,
-                             txnid_set *conflicts) {
+                             const DBT* left_key, const DBT* right_key,
+                             txnid_set* conflicts) {
   // because we only support write locks, ignore this bit for now.
   (void)is_write_request;
 
@@ -645,8 +647,8 @@ void locktree::get_conflicts(bool is_write_request, TXNID txnid,
 //  whole lock [1,3].  Now, someone else can lock 2 before our txn gets
 //  around to unlocking 2, so we should not remove that lock.
 void locktree::remove_overlapping_locks_for_txnid(TXNID txnid,
-                                                  const DBT *left_key,
-                                                  const DBT *right_key) {
+                                                  const DBT* left_key,
+                                                  const DBT* right_key) {
   keyrange release_range;
   release_range.create(left_key, right_key);
 
@@ -707,7 +709,7 @@ bool locktree::sto_try_release(TXNID txnid) {
 
 // release all of the locks for a txnid whose endpoints are pairs
 // in the given range buffer.
-void locktree::release_locks(TXNID txnid, const range_buffer *ranges,
+void locktree::release_locks(TXNID txnid, const range_buffer* ranges,
                              bool all_trx_locks_hint) {
   // try the single txn optimization. if it worked, then all of the
   // locks are already released, otherwise we need to do it here.
@@ -739,8 +741,8 @@ void locktree::release_locks(TXNID txnid, const range_buffer *ranges,
     range_buffer::iterator iter(ranges);
     range_buffer::iterator::record rec;
     while (iter.current(&rec)) {
-      const DBT *left_key = rec.get_left_key();
-      const DBT *right_key = rec.get_right_key();
+      const DBT* left_key = rec.get_left_key();
+      const DBT* right_key = rec.get_right_key();
       // All ranges in the locktree must have left endpoints <= right endpoints.
       // Range comparisons rely on this fact, so we make a paranoid invariant
       // here.
@@ -761,15 +763,15 @@ void locktree::release_locks(TXNID txnid, const range_buffer *ranges,
 // iterate over a locked keyrange and extract copies of the first N
 // row locks, storing each one into the given array of size N,
 // then removing each extracted lock from the locked keyrange.
-static int extract_first_n_row_locks(concurrent_tree::locked_keyrange *lkr,
-                                     locktree_manager *mgr, row_lock *row_locks,
+static int extract_first_n_row_locks(concurrent_tree::locked_keyrange* lkr,
+                                     locktree_manager* mgr, row_lock* row_locks,
                                      int num_to_extract) {
   struct extract_fn_obj {
     int num_extracted;
     int num_to_extract;
-    row_lock *row_locks;
-    bool fn(const keyrange &range, TXNID txnid, bool is_shared,
-            TxnidVector *owners) {
+    row_lock* row_locks;
+    bool fn(const keyrange& range, TXNID txnid, bool is_shared,
+            TxnidVector* owners) {
       if (num_extracted < num_to_extract) {
         row_lock lock;
         lock.range.create_copy(range);
@@ -814,8 +816,8 @@ struct txnid_range_buffer {
   TXNID txnid;
   range_buffer buffer;
 
-  static int find_by_txnid(struct txnid_range_buffer *const &other_buffer,
-                           const TXNID &txnid) {
+  static int find_by_txnid(struct txnid_range_buffer* const& other_buffer,
+                           const TXNID& txnid) {
     if (txnid < other_buffer->txnid) {
       return -1;
     } else if (other_buffer->txnid == txnid) {
@@ -834,8 +836,8 @@ struct txnid_range_buffer {
 // has locks in a random/alternating order, then this does
 // not work so well.
 void locktree::escalate(lt_escalate_cb after_escalate_callback,
-                        void *after_escalate_callback_extra) {
-  omt<struct txnid_range_buffer *, struct txnid_range_buffer *> range_buffers;
+                        void* after_escalate_callback_extra) {
+  omt<struct txnid_range_buffer*, struct txnid_range_buffer*> range_buffers;
   range_buffers.create();
 
   // prepare and acquire a locked keyrange on the entire locktree
@@ -856,7 +858,7 @@ void locktree::escalate(lt_escalate_cb after_escalate_callback,
   // extract and remove batches of row locks from the locktree
   int num_extracted;
   const int num_row_locks_per_batch = 128;
-  row_lock *XCALLOC_N(num_row_locks_per_batch, extracted_buf);
+  row_lock* XCALLOC_N(num_row_locks_per_batch, extracted_buf);
 
   // we always remove the "first" n because we are removing n
   // each time we do an extraction. so this loops until its empty.
@@ -891,15 +893,15 @@ void locktree::escalate(lt_escalate_cb after_escalate_callback,
       // Create an escalated range for the current txnid that dominates
       // each range between the current indext and the next txnid's index.
       // const TXNID current_txnid = extracted_buf[current_index].txnid;
-      const DBT *escalated_left_key =
+      const DBT* escalated_left_key =
           extracted_buf[current_index].range.get_left_key();
-      const DBT *escalated_right_key =
+      const DBT* escalated_right_key =
           extracted_buf[next_txnid_index - 1].range.get_right_key();
 
       // Try to find a range buffer for the current txnid. Create one if it
       // doesn't exist. Then, append the new escalated range to the buffer. (If
       // a lock is shared by multiple txnids, append it each of txnid's lists)
-      TxnidVector *owners_ptr;
+      TxnidVector* owners_ptr;
       TxnidVector singleton_owner;
       if (extracted_buf[current_index].owners)
         owners_ptr = extracted_buf[current_index].owners;
@@ -910,12 +912,12 @@ void locktree::escalate(lt_escalate_cb after_escalate_callback,
 
       for (auto cur_txnid : *owners_ptr) {
         uint32_t idx;
-        struct txnid_range_buffer *existing_range_buffer;
+        struct txnid_range_buffer* existing_range_buffer;
         int r =
             range_buffers.find_zero<TXNID, txnid_range_buffer::find_by_txnid>(
                 cur_txnid, &existing_range_buffer, &idx);
         if (r == DB_NOTFOUND) {
-          struct txnid_range_buffer *XMALLOC(new_range_buffer);
+          struct txnid_range_buffer* XMALLOC(new_range_buffer);
           new_range_buffer->txnid = cur_txnid;
           new_range_buffer->buffer.create();
           new_range_buffer->buffer.append(
@@ -953,7 +955,7 @@ void locktree::escalate(lt_escalate_cb after_escalate_callback,
   invariant(m_rangetree->is_empty());
   const uint32_t num_range_buffers = range_buffers.size();
   for (uint32_t i = 0; i < num_range_buffers; i++) {
-    struct txnid_range_buffer *current_range_buffer;
+    struct txnid_range_buffer* current_range_buffer;
     int r = range_buffers.fetch(i, &current_range_buffer);
     invariant_zero(r);
     if (r == EINVAL)  // Shouldn't happen, avoid compiler warning
@@ -982,7 +984,7 @@ void locktree::escalate(lt_escalate_cb after_escalate_callback,
   }
 
   while (range_buffers.size() > 0) {
-    struct txnid_range_buffer *buffer;
+    struct txnid_range_buffer* buffer;
     int r = range_buffers.fetch(0, &buffer);
     invariant_zero(r);
     r = range_buffers.delete_at(0);
@@ -994,19 +996,19 @@ void locktree::escalate(lt_escalate_cb after_escalate_callback,
   lkr.release();
 }
 
-void *locktree::get_userdata(void) const { return m_userdata; }
+void* locktree::get_userdata(void) const { return m_userdata; }
 
-void locktree::set_userdata(void *userdata) { m_userdata = userdata; }
+void locktree::set_userdata(void* userdata) { m_userdata = userdata; }
 
-struct lt_lock_request_info *locktree::get_lock_request_info(void) {
+struct lt_lock_request_info* locktree::get_lock_request_info(void) {
   return &m_lock_request_info;
 }
 
-void locktree::set_comparator(const comparator &cmp) { m_cmp.inherit(cmp); }
+void locktree::set_comparator(const comparator& cmp) { m_cmp.inherit(cmp); }
 
-locktree_manager *locktree::get_manager(void) const { return m_mgr; }
+locktree_manager* locktree::get_manager(void) const { return m_mgr; }
 
-int locktree::compare(const locktree *lt) const {
+int locktree::compare(const locktree* lt) const {
   if (m_dict_id.dictid < lt->m_dict_id.dictid) {
     return -1;
   } else if (m_dict_id.dictid == lt->m_dict_id.dictid) {

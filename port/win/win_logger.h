@@ -16,6 +16,7 @@
 #include <windows.h>
 
 #include <atomic>
+#include <cstdint>
 #include <memory>
 
 #include "rocksdb/env.h"

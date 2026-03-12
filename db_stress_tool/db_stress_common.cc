@@ -12,6 +12,7 @@
 #include "db_stress_tool/db_stress_common.h"
 
 #include <cmath>
+#include <cstdint>
 
 #include "util/file_checksum_helper.h"
 #include "util/xxhash.h"

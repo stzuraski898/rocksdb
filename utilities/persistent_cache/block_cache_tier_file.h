@@ -6,6 +6,7 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <list>
 #include <memory>
 #include <string>

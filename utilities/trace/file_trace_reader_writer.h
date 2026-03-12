@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "rocksdb/trace_reader_writer.h"
 
 namespace ROCKSDB_NAMESPACE {

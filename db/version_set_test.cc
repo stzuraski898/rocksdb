@@ -10,6 +10,7 @@
 #include "db/version_set.h"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "db/db_impl/db_impl.h"
 #include "db/db_test_util.h"

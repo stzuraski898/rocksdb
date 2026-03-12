@@ -6,6 +6,7 @@
 #include "utilities/simulator_cache/cache_simulator.h"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "db/dbformat.h"
 #include "rocksdb/trace_record.h"

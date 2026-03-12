@@ -11,6 +11,7 @@
 
 #include <stdint.h>
 
+#include <cstdint>
 #include <string>
 #include <utility>
 #include <vector>
@@ -213,7 +214,7 @@ class TableBuilder {
   // Set the sequence number to time mapping
   virtual void SetSeqnoTimeTableProperties(
       const std::string& /*encoded_seqno_to_time_mapping*/,
-      uint64_t /*oldest_ancestor_time*/){};
+      uint64_t /*oldest_ancestor_time*/) {};
 };
 
 }  // namespace ROCKSDB_NAMESPACE

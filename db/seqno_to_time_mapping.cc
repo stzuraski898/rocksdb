@@ -6,6 +6,8 @@
 
 #include "db/seqno_to_time_mapping.h"
 
+#include <cstdint>
+
 #include "db/version_edit.h"
 #include "util/string_util.h"
 

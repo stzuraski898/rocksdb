@@ -5,6 +5,7 @@
 
 #include "utilities/counted_fs.h"
 
+#include <cstdint>
 #include <sstream>
 
 #include "rocksdb/file_system.h"

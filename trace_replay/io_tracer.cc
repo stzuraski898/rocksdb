@@ -6,6 +6,7 @@
 #include "trace_replay/io_tracer.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 

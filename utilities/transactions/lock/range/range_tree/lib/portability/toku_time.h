@@ -58,6 +58,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 #include <stdint.h>
 #include <sys/time.h>
 #include <time.h>
+
+#include <cstdint>
 #if defined(__powerpc__)
 #include <sys/platform/ppc.h>
 #endif

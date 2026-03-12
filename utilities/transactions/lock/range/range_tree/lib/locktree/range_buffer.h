@@ -56,6 +56,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 #include <inttypes.h>
 #include <stdint.h>
 
+#include <cstdint>
+
 #include "../util/dbt.h"
 #include "../util/memarena.h"
 
@@ -84,7 +86,7 @@ class range_buffer {
 
     bool right_is_infinite(void) const;
 
-    void init(const DBT *left_key, const DBT *right_key, bool is_exclusive);
+    void init(const DBT* left_key, const DBT* right_key, bool is_exclusive);
   };
   // PORT static_assert(sizeof(record_header) == 8, "record header format is
   // off");
@@ -95,7 +97,7 @@ class range_buffer {
   class iterator {
    public:
     iterator();
-    iterator(const range_buffer *buffer);
+    iterator(const range_buffer* buffer);
 
     // a record represents the user-view of a serialized key range.
     // it handles positive and negative infinity and the optimized
@@ -103,10 +105,10 @@ class range_buffer {
     class record {
      public:
       // get a read-only pointer to the left key of this record's range
-      const DBT *get_left_key(void) const;
+      const DBT* get_left_key(void) const;
 
       // get a read-only pointer to the right key of this record's range
-      const DBT *get_right_key(void) const;
+      const DBT* get_right_key(void) const;
 
       // how big is this record? this tells us where the next record is
       size_t size(void) const;
@@ -115,7 +117,7 @@ class range_buffer {
 
       // populate a record header and point our DBT's
       // buffers into ours if they are not infinite.
-      void deserialize(const char *buf);
+      void deserialize(const char* buf);
 
      private:
       record_header _header;
@@ -126,7 +128,7 @@ class range_buffer {
     // populate the given record object with the current
     // the memory referred to by record is valid for only
     // as long as the record exists.
-    bool current(record *rec);
+    bool current(record* rec);
 
     // move the iterator to the next record in the buffer
     void next(void);
@@ -137,7 +139,7 @@ class range_buffer {
     // the key range buffer we are iterating over, the current
     // offset in that buffer, and the size of the current record.
     memarena::chunk_iterator _ma_chunk_iterator;
-    const void *_current_chunk_base;
+    const void* _current_chunk_base;
     size_t _current_chunk_offset;
     size_t _current_chunk_max;
     size_t _current_rec_size;
@@ -149,7 +151,7 @@ class range_buffer {
 
   // append a left/right key range to the buffer.
   // if the keys are equal, then only one copy is stored.
-  void append(const DBT *left_key, const DBT *right_key,
+  void append(const DBT* left_key, const DBT* right_key,
               bool is_write_request = false);
 
   // is this range buffer empty?
@@ -167,12 +169,12 @@ class range_buffer {
   memarena _arena;
   int _num_ranges;
 
-  void append_range(const DBT *left_key, const DBT *right_key,
+  void append_range(const DBT* left_key, const DBT* right_key,
                     bool is_write_request);
 
   // append a point to the buffer. this is the space/time saving
   // optimization for key ranges where left == right.
-  void append_point(const DBT *key, bool is_write_request);
+  void append_point(const DBT* key, bool is_write_request);
 };
 
 } /* namespace toku */

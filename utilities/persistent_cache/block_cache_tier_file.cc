@@ -6,6 +6,8 @@
 
 #include "utilities/persistent_cache/block_cache_tier_file.h"
 
+#include <cstdint>
+
 #ifndef OS_WIN
 #include <unistd.h>
 #endif

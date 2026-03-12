@@ -4,6 +4,7 @@
 //  (found in the LICENSE.Apache file in the root directory).
 
 #ifndef ROCKSDB_LITE
+#include <cstdint>
 #include <string>
 
 #include "db/db_impl/db_impl.h"

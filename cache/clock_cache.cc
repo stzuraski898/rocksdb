@@ -10,6 +10,7 @@
 #include "cache/clock_cache.h"
 
 #include <cassert>
+#include <cstdint>
 #include <functional>
 #include <numeric>
 

@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "monitoring/histogram.h"
 
 namespace ROCKSDB_NAMESPACE {

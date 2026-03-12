@@ -6,6 +6,7 @@
 
 #include <stdint.h>
 
+#include <cstdint>
 #include <string>
 
 #include "rocksdb/perf_level.h"

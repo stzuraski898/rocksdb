@@ -5,6 +5,7 @@
 // Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
 
 #include <algorithm>
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>

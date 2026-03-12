@@ -5,6 +5,7 @@
 
 #include "utilities/table_properties_collectors/compact_on_deletion_collector.h"
 
+#include <cstdint>
 #include <memory>
 #include <sstream>
 

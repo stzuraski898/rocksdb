@@ -10,6 +10,7 @@
 #include "file/readahead_raf.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <mutex>
 
 #include "file/read_write_util.h"

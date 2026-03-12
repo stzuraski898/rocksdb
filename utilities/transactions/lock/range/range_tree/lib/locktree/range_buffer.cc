@@ -57,6 +57,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #include <string.h>
 
+#include <cstdint>
+
 #include "../portability/memory.h"
 #include "../util/dbt.h"
 
@@ -70,8 +72,8 @@ bool range_buffer::record_header::right_is_infinite(void) const {
   return right_neg_inf || right_pos_inf;
 }
 
-void range_buffer::record_header::init(const DBT *left_key,
-                                       const DBT *right_key,
+void range_buffer::record_header::init(const DBT* left_key,
+                                       const DBT* right_key,
                                        bool is_exclusive) {
   is_exclusive_lock = is_exclusive;
   left_neg_inf = left_key == toku_dbt_negative_infinity();
@@ -88,7 +90,7 @@ void range_buffer::record_header::init(const DBT *left_key,
   }
 }
 
-const DBT *range_buffer::iterator::record::get_left_key(void) const {
+const DBT* range_buffer::iterator::record::get_left_key(void) const {
   if (_header.left_neg_inf) {
     return toku_dbt_negative_infinity();
   } else if (_header.left_pos_inf) {
@@ -98,7 +100,7 @@ const DBT *range_buffer::iterator::record::get_left_key(void) const {
   }
 }
 
-const DBT *range_buffer::iterator::record::get_right_key(void) const {
+const DBT* range_buffer::iterator::record::get_right_key(void) const {
   if (_header.right_neg_inf) {
     return toku_dbt_negative_infinity();
   } else if (_header.right_pos_inf) {
@@ -112,7 +114,7 @@ size_t range_buffer::iterator::record::size(void) const {
   return sizeof(record_header) + _header.left_key_size + _header.right_key_size;
 }
 
-void range_buffer::iterator::record::deserialize(const char *buf) {
+void range_buffer::iterator::record::deserialize(const char* buf) {
   size_t current = 0;
 
   // deserialize the header
@@ -143,7 +145,7 @@ toku::range_buffer::iterator::iterator()
       _current_chunk_max(0),
       _current_rec_size(0) {}
 
-toku::range_buffer::iterator::iterator(const range_buffer *buffer)
+toku::range_buffer::iterator::iterator(const range_buffer* buffer)
     : _ma_chunk_iterator(&buffer->_arena),
       _current_chunk_base(nullptr),
       _current_chunk_offset(0),
@@ -157,9 +159,9 @@ void range_buffer::iterator::reset_current_chunk() {
   _current_chunk_offset = 0;
 }
 
-bool range_buffer::iterator::current(record *rec) {
+bool range_buffer::iterator::current(record* rec) {
   if (_current_chunk_offset < _current_chunk_max) {
-    const char *buf = reinterpret_cast<const char *>(_current_chunk_base);
+    const char* buf = reinterpret_cast<const char*>(_current_chunk_base);
     rec->deserialize(buf + _current_chunk_offset);
     _current_rec_size = rec->size();
     return true;
@@ -194,7 +196,7 @@ void range_buffer::create(void) {
   _num_ranges = 0;
 }
 
-void range_buffer::append(const DBT *left_key, const DBT *right_key,
+void range_buffer::append(const DBT* left_key, const DBT* right_key,
                           bool is_write_request) {
   // if the keys are equal, then only one copy is stored.
   if (toku_dbt_equals(left_key, right_key)) {
@@ -218,11 +220,11 @@ int range_buffer::get_num_ranges(void) const { return _num_ranges; }
 
 void range_buffer::destroy(void) { _arena.destroy(); }
 
-void range_buffer::append_range(const DBT *left_key, const DBT *right_key,
+void range_buffer::append_range(const DBT* left_key, const DBT* right_key,
                                 bool is_exclusive) {
   size_t record_length =
       sizeof(record_header) + left_key->size + right_key->size;
-  char *buf = reinterpret_cast<char *>(_arena.malloc_from_arena(record_length));
+  char* buf = reinterpret_cast<char*>(_arena.malloc_from_arena(record_length));
 
   record_header h;
   h.init(left_key, right_key, is_exclusive);
@@ -243,9 +245,9 @@ void range_buffer::append_range(const DBT *left_key, const DBT *right_key,
   }
 }
 
-void range_buffer::append_point(const DBT *key, bool is_exclusive) {
+void range_buffer::append_point(const DBT* key, bool is_exclusive) {
   size_t record_length = sizeof(record_header) + key->size;
-  char *buf = reinterpret_cast<char *>(_arena.malloc_from_arena(record_length));
+  char* buf = reinterpret_cast<char*>(_arena.malloc_from_arena(record_length));
 
   record_header h;
   h.init(key, nullptr, is_exclusive);

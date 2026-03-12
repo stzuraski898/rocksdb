@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <cstdint>
 #include <iomanip>
 #include <memory>
 #include <sstream>

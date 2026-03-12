@@ -53,6 +53,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #pragma once
 
+#include <cstdint>
+
 #include "../ft/comparator.h"
 
 namespace toku {
@@ -67,10 +69,10 @@ class keyrange {
  public:
   // effect: constructor that borrows left and right key pointers.
   //         no memory is allocated or copied.
-  void create(const DBT *left_key, const DBT *right_key);
+  void create(const DBT* left_key, const DBT* right_key);
 
   // effect: constructor that allocates and copies another keyrange's points.
-  void create_copy(const keyrange &range);
+  void create_copy(const keyrange& range);
 
   // effect: destroys the keyrange, freeing any allocated memory
   void destroy(void);
@@ -78,17 +80,17 @@ class keyrange {
   // effect: extends the keyrange by choosing the leftmost and rightmost
   //         endpoints from this range and the given range.
   //         replaced keys in this range are freed, new keys are copied.
-  void extend(const comparator &cmp, const keyrange &range);
+  void extend(const comparator& cmp, const keyrange& range);
 
   // returns: the amount of memory this keyrange takes. does not account
   //          for point optimizations or malloc overhead.
   uint64_t get_memory_size(void) const;
 
   // returns: pointer to the left key of this range
-  const DBT *get_left_key(void) const;
+  const DBT* get_left_key(void) const;
 
   // returns: pointer to the right key of this range
-  const DBT *get_right_key(void) const;
+  const DBT* get_right_key(void) const;
 
   // two ranges are either equal, lt, gt, or overlapping
   enum comparison { EQUALS, LESS_THAN, GREATER_THAN, OVERLAPS };
@@ -99,10 +101,10 @@ class keyrange {
   //          EQUALS       if given range has the same left and right endpoints
   //          OVERLAPS     if at least one of the given range's endpoints falls
   //                       between this range's endpoints
-  comparison compare(const comparator &cmp, const keyrange &range) const;
+  comparison compare(const comparator& cmp, const keyrange& range) const;
 
   // returns: true if the range and the given range are equal or overlapping
-  bool overlaps(const comparator &cmp, const keyrange &range) const;
+  bool overlaps(const comparator& cmp, const keyrange& range) const;
 
   // returns: a keyrange representing -inf, +inf
   static keyrange get_infinite_range(void);
@@ -116,8 +118,8 @@ class keyrange {
   // - otherwise the pointer is null, and the key is in the copy.
   DBT m_left_key_copy;
   DBT m_right_key_copy;
-  const DBT *m_left_key;
-  const DBT *m_right_key;
+  const DBT* m_left_key;
+  const DBT* m_right_key;
 
   // if this range is a point range, then m_left_key == m_right_key
   // and the actual data is stored exactly once in m_left_key_copy.
@@ -129,13 +131,13 @@ class keyrange {
   // effect: copies the given key once into the left key copy
   //         and sets the right key copy to share the left.
   // rationale: optimization for point ranges to only do one malloc
-  void set_both_keys(const DBT *key);
+  void set_both_keys(const DBT* key);
 
   // effect: destroys the current left key. sets and copies the new one.
-  void replace_left_key(const DBT *key);
+  void replace_left_key(const DBT* key);
 
   // effect: destroys the current right key. sets and copies the new one.
-  void replace_right_key(const DBT *key);
+  void replace_right_key(const DBT* key);
 };
 
 } /* namespace toku */

@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <cstdint>
 #include <mutex>
 
 #include "monitoring/perf_context_imp.h"

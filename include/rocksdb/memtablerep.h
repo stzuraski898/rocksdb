@@ -38,6 +38,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include <cstdint>
 #include <memory>
 #include <stdexcept>
 #include <unordered_set>

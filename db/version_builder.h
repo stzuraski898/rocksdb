@@ -9,6 +9,7 @@
 //
 #pragma once
 
+#include <cstdint>
 #include <memory>
 
 #include "rocksdb/file_system.h"

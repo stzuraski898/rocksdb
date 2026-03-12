@@ -6,6 +6,8 @@
 #ifndef ROCKSDB_LITE
 #include "table/cuckoo/cuckoo_table_factory.h"
 
+#include <cstdint>
+
 #include "db/dbformat.h"
 #include "options/configurable_helper.h"
 #include "rocksdb/utilities/options_type.h"

@@ -5,6 +5,8 @@
 
 #include "rocksdb/utilities/option_change_migration.h"
 
+#include <cstdint>
+
 #ifndef ROCKSDB_LITE
 #include "rocksdb/db.h"
 

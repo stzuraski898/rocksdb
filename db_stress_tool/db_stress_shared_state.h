@@ -10,6 +10,8 @@
 #ifdef GFLAGS
 #pragma once
 
+#include <cstdint>
+
 #include "db_stress_tool/db_stress_stat.h"
 #include "db_stress_tool/expected_state.h"
 // SyncPoint is not supported in Released Windows Mode.

@@ -9,6 +9,8 @@
 
 #include "file/filename.h"
 
+#include <cstdint>
+
 #include "db/dbformat.h"
 #include "port/port.h"
 #include "test_util/testharness.h"

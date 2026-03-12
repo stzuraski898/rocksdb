@@ -11,6 +11,7 @@
 
 #include "rocksdb/utilities/write_batch_with_index.h"
 
+#include <cstdint>
 #include <map>
 #include <memory>
 
@@ -2005,8 +2006,8 @@ TEST_P(WriteBatchWithIndexTest, MultiGetTest2) {
         default:
           assert(false);
       }  // end switch
-    }    // End for each key
-  }      // end for passes
+    }  // End for each key
+  }  // end for passes
 }
 
 // This test has merges, but the merge does not play into the final result

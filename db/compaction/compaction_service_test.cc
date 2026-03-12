@@ -5,6 +5,8 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
+
 #include "db/db_test_util.h"
 #include "port/stack_trace.h"
 #include "table/unique_id_impl.h"

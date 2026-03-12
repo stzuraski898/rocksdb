@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "util/coding_lean.h"
 #include "util/math.h"
 

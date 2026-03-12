@@ -8,6 +8,7 @@
 
 #include "monitoring/persistent_stats_history.h"
 
+#include <cstdint>
 #include <cstring>
 #include <string>
 #include <utility>

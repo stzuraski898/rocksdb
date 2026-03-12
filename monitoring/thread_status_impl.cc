@@ -4,6 +4,7 @@
 //  (found in the LICENSE.Apache file in the root directory).
 //
 
+#include <cstdint>
 #include <sstream>
 
 #include "rocksdb/env.h"

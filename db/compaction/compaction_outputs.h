@@ -10,6 +10,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "db/blob/blob_garbage_meter.h"
 #include "db/compaction/compaction.h"
 #include "db/compaction/compaction_iterator.h"

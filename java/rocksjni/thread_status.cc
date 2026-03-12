@@ -10,6 +10,8 @@
 
 #include <jni.h>
 
+#include <cstdint>
+
 #include "include/org_rocksdb_ThreadStatus.h"
 #include "portal.h"
 

@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdint>
 
 #include "env/emulated_clock.h"
 #include "file/filename.h"

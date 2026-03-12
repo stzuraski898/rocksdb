@@ -8,6 +8,8 @@
 
 #include <jni.h>
 
+#include <cstdint>
+
 #include "include/org_rocksdb_CompactionOptions.h"
 #include "rocksdb/options.h"
 #include "rocksjni/cplusplus_to_java_convert.h"

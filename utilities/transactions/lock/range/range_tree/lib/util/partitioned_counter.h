@@ -99,7 +99,7 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 extern "C" {
 #endif
 
-typedef struct partitioned_counter *PARTITIONED_COUNTER;
+typedef struct partitioned_counter* PARTITIONED_COUNTER;
 PARTITIONED_COUNTER create_partitioned_counter(void);
 // Effect: Create a counter, initialized to zero.
 
@@ -128,6 +128,8 @@ void partitioned_counters_destroy(void);
 
 #if 0
 #include <pthread.h>
+
+#include <cstdint>
 
 #include "fttypes.h"
 

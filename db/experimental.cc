@@ -5,6 +5,8 @@
 
 #include "rocksdb/experimental.h"
 
+#include <cstdint>
+
 #include "db/db_impl/db_impl.h"
 #include "db/version_util.h"
 #include "logging/logging.h"

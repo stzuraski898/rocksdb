@@ -8,6 +8,7 @@
 #include "utilities/transactions/write_prepared_txn.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <map>
 #include <set>
 

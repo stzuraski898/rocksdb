@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 #include <algorithm>
+#include <cstdint>
 #include <random>
 
 #include "rocksdb/rocksdb_namespace.h"

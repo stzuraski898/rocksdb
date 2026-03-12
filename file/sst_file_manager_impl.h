@@ -7,6 +7,7 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <string>
 
 #include "db/compaction/compaction.h"

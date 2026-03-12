@@ -10,6 +10,7 @@
 #include "db/builder.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <deque>
 #include <vector>
 

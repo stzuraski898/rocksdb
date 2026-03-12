@@ -4,6 +4,7 @@
 //  (found in the LICENSE.Apache file in the root directory).
 #include "table/meta_blocks.h"
 
+#include <cstdint>
 #include <map>
 #include <string>
 

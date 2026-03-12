@@ -6,6 +6,7 @@
 #pragma once
 
 #include <cinttypes>
+#include <cstdint>
 
 #include "cache/cache_helpers.h"
 #include "rocksdb/rocksdb_namespace.h"

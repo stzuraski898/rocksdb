@@ -8,6 +8,7 @@
 #include "utilities/persistent_cache/persistent_cache_tier.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <sstream>
 #include <string>
 

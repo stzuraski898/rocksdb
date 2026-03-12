@@ -11,6 +11,8 @@
 
 #include "rocksdb/utilities/env_mirror.h"
 
+#include <cstdint>
+
 namespace ROCKSDB_NAMESPACE {
 
 // An implementation of Env that mirrors all work over two backend

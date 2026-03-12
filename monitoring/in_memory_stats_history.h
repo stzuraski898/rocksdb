@@ -8,6 +8,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "rocksdb/stats_history.h"
 
 namespace ROCKSDB_NAMESPACE {

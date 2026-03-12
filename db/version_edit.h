@@ -9,6 +9,7 @@
 
 #pragma once
 #include <algorithm>
+#include <cstdint>
 #include <set>
 #include <string>
 #include <utility>

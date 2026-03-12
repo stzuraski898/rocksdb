@@ -12,6 +12,8 @@
 #pragma once
 #include <stdint.h>
 
+#include <cstdint>
+
 #include "rocksdb/slice.h"
 
 #if defined(__x86_64__)

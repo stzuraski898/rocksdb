@@ -8,6 +8,7 @@
 #ifndef ROCKSDB_LITE
 #include <stdint.h>
 
+#include <cstdint>
 #include <memory>
 #include <string>
 

@@ -4,6 +4,8 @@
 //  (found in the LICENSE.Apache file in the root directory).
 #include "utilities/env_timed.h"
 
+#include <cstdint>
+
 #include "env/composite_env_wrapper.h"
 #include "monitoring/perf_context_imp.h"
 #include "rocksdb/env.h"

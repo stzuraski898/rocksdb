@@ -10,6 +10,7 @@
 #include "file/writable_file_writer.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <mutex>
 
 #include "db/version_edit.h"

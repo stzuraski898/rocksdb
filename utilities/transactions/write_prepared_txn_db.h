@@ -7,6 +7,7 @@
 #ifndef ROCKSDB_LITE
 
 #include <cinttypes>
+#include <cstdint>
 #include <mutex>
 #include <queue>
 #include <set>

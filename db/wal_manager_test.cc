@@ -7,6 +7,7 @@
 
 #include "db/wal_manager.h"
 
+#include <cstdint>
 #include <map>
 #include <string>
 

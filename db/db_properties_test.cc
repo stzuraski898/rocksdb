@@ -10,6 +10,7 @@
 #include <stdio.h>
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
 
 #include "db/db_test_util.h"

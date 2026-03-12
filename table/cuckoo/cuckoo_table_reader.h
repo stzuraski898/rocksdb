@@ -9,6 +9,7 @@
 
 #pragma once
 #ifndef ROCKSDB_LITE
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <utility>

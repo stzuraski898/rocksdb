@@ -28,6 +28,7 @@
 // returned by the GetThreadList() is guaranteed to be consistent.
 #pragma once
 #include <atomic>
+#include <cstdint>
 #include <list>
 #include <memory>
 #include <mutex>

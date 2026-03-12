@@ -5,6 +5,7 @@
 
 #include "utilities/simulator_cache/cache_simulator.h"
 
+#include <cstdint>
 #include <cstdlib>
 
 #include "rocksdb/env.h"

@@ -6,6 +6,7 @@
 #ifndef ROCKSDB_LITE
 
 #include <atomic>
+#include <cstdint>
 #include <limits>
 #include <memory>
 #include <unordered_set>

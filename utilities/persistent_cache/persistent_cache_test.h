@@ -10,6 +10,7 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <functional>
 #include <limits>
 #include <list>

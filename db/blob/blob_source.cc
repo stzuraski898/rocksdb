@@ -6,6 +6,7 @@
 #include "db/blob/blob_source.h"
 
 #include <cassert>
+#include <cstdint>
 #include <string>
 
 #include "cache/cache_reservation_manager.h"

@@ -8,6 +8,8 @@
 
 #ifndef OS_WIN
 #include <unistd.h>
+
+#include <cstdint>
 #endif  // ! OS_WIN
 
 #include <atomic>

@@ -7,6 +7,7 @@
 
 #include <cassert>
 #include <cinttypes>
+#include <cstdint>
 #include <string>
 #include <utility>
 #include <vector>

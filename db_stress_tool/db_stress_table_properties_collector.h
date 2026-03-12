@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "rocksdb/table.h"
 #include "util/gflags_compat.h"
 #include "util/random.h"

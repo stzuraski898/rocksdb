@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <set>

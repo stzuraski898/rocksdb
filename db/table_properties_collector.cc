@@ -5,6 +5,8 @@
 
 #include "db/table_properties_collector.h"
 
+#include <cstdint>
+
 #include "db/dbformat.h"
 #include "util/coding.h"
 #include "util/string_util.h"

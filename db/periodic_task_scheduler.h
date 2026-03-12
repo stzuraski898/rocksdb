@@ -8,6 +8,8 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
+
 #include "util/timer.h"
 
 namespace ROCKSDB_NAMESPACE {

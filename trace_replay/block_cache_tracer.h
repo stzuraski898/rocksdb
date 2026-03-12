@@ -6,6 +6,7 @@
 #pragma once
 
 #include <atomic>
+#include <cstdint>
 #include <fstream>
 
 #include "monitoring/instrumented_mutex.h"

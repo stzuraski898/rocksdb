@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "rocksdb/options.h"
 #include "rocksdb/system_clock.h"
 #include "rocksdb/table_reader_caller.h"

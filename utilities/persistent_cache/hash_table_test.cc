@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 
+#include <cstdint>
 #include <iostream>
 #include <set>
 #include <string>

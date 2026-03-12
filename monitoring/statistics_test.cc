@@ -6,6 +6,8 @@
 
 #include "rocksdb/statistics.h"
 
+#include <cstdint>
+
 #include "port/stack_trace.h"
 #include "rocksdb/convenience.h"
 #include "rocksdb/utilities/options_type.h"

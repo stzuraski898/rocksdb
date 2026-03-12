@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <cstdint>
 #include <limits>
 #include <memory>
 #include <string>

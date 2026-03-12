@@ -6,6 +6,7 @@
 #pragma once
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <unordered_map>
 
 #include "file/random_access_file_reader.h"

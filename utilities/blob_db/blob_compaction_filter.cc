@@ -8,6 +8,7 @@
 #include "utilities/blob_db/blob_compaction_filter.h"
 
 #include <cinttypes>
+#include <cstdint>
 
 #include "db/dbformat.h"
 #include "logging/logging.h"

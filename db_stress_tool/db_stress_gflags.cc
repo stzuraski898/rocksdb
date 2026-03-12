@@ -8,6 +8,8 @@
 // found in the LICENSE file. See the AUTHORS file for names of contributors.
 
 #ifdef GFLAGS
+#include <cstdint>
+
 #include "db_stress_tool/db_stress_common.h"
 
 static bool ValidateUint32Range(const char* flagname, uint64_t value) {

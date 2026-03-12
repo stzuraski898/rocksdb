@@ -11,6 +11,7 @@
 
 #include <jni.h>
 
+#include <cstdint>
 #include <memory>
 
 #include "include/org_rocksdb_SstFileManager.h"

@@ -5,6 +5,8 @@
 
 #include "env/file_system_tracer.h"
 
+#include <cstdint>
+
 #include "rocksdb/file_system.h"
 #include "rocksdb/system_clock.h"
 #include "rocksdb/trace_record.h"

@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <cstdint>
 #include <iostream>
 #include <mutex>
 #include <queue>

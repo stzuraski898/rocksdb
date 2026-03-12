@@ -9,6 +9,7 @@
 
 #include "rocksdb/cache.h"
 
+#include <cstdint>
 #include <forward_list>
 #include <functional>
 #include <iostream>

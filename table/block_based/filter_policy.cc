@@ -11,6 +11,7 @@
 
 #include <array>
 #include <climits>
+#include <cstdint>
 #include <cstring>
 #include <deque>
 #include <limits>

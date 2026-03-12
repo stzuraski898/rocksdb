@@ -10,6 +10,7 @@
 #include "db/compaction/compaction.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <vector>
 
 #include "db/column_family.h"

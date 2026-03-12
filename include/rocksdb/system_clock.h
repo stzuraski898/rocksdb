@@ -9,6 +9,7 @@
 #pragma once
 #include <stdint.h>
 
+#include <cstdint>
 #include <memory>
 
 #include "rocksdb/customizable.h"

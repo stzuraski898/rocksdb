@@ -9,6 +9,7 @@
 
 #include "rocksdb/env.h"
 
+#include <cstdint>
 #include <thread>
 
 #include "env/composite_env_wrapper.h"

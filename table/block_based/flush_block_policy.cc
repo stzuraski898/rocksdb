@@ -6,6 +6,7 @@
 #include "rocksdb/flush_block_policy.h"
 
 #include <cassert>
+#include <cstdint>
 #include <mutex>
 
 #include "rocksdb/options.h"

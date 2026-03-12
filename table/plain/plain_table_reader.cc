@@ -7,6 +7,7 @@
 
 #include "table/plain/plain_table_reader.h"
 
+#include <cstdint>
 #include <string>
 #include <vector>
 

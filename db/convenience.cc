@@ -8,6 +8,8 @@
 
 #include "rocksdb/convenience.h"
 
+#include <cstdint>
+
 #include "db/db_impl/db_impl.h"
 #include "util/cast_util.h"
 

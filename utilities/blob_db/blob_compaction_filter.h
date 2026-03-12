@@ -5,6 +5,7 @@
 #pragma once
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <unordered_set>
 
 #include "db/blob/blob_index.h"

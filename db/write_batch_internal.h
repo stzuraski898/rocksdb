@@ -9,6 +9,7 @@
 
 #pragma once
 #include <array>
+#include <cstdint>
 #include <vector>
 
 #include "db/flush_scheduler.h"

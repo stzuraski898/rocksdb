@@ -6,6 +6,7 @@
 #include "table/block_based/block_based_table_reader.h"
 
 #include <cmath>
+#include <cstdint>
 #include <memory>
 #include <string>
 

@@ -14,6 +14,7 @@
 #include <stdint.h>
 
 #include <array>
+#include <cstdint>
 #include <utility>
 #ifdef HAVE_SSE42
 #include <nmmintrin.h>

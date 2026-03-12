@@ -5,6 +5,8 @@
 
 #include "db/blob/prefetch_buffer_collection.h"
 
+#include <cstdint>
+
 namespace ROCKSDB_NAMESPACE {
 
 FilePrefetchBuffer* PrefetchBufferCollection::GetOrCreatePrefetchBuffer(

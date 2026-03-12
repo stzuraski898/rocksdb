@@ -5,6 +5,7 @@
 
 #include "table/block_based/partitioned_filter_block.h"
 
+#include <cstdint>
 #include <map>
 
 #include "index_builder.h"

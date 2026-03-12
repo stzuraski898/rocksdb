@@ -10,6 +10,7 @@
 #include "monitoring/histogram_windowing.h"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "monitoring/histogram.h"
 #include "rocksdb/system_clock.h"

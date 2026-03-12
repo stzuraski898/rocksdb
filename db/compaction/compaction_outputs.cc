@@ -10,6 +10,8 @@
 
 #include "db/compaction/compaction_outputs.h"
 
+#include <cstdint>
+
 #include "db/builder.h"
 
 namespace ROCKSDB_NAMESPACE {

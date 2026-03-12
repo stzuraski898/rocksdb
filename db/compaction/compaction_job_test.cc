@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <array>
 #include <cinttypes>
+#include <cstdint>
 #include <map>
 #include <string>
 #include <tuple>

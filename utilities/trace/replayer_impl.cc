@@ -8,6 +8,7 @@
 #include "utilities/trace/replayer_impl.h"
 
 #include <cmath>
+#include <cstdint>
 #include <thread>
 
 #include "rocksdb/options.h"

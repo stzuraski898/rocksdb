@@ -5,6 +5,7 @@
 
 #include "db/blob/blob_counting_iterator.h"
 
+#include <cstdint>
 #include <string>
 #include <vector>
 

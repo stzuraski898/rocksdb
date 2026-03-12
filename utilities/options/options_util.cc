@@ -7,6 +7,8 @@
 
 #include "rocksdb/utilities/options_util.h"
 
+#include <cstdint>
+
 #include "file/filename.h"
 #include "options/options_parser.h"
 #include "rocksdb/convenience.h"

@@ -8,6 +8,7 @@
 #include "rocksdb/sst_file_reader.h"
 
 #include <cinttypes>
+#include <cstdint>
 
 #include "port/stack_trace.h"
 #include "rocksdb/convenience.h"

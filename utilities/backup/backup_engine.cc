@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cinttypes>
+#include <cstdint>
 #include <cstdlib>
 #include <functional>
 #include <future>

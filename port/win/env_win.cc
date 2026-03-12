@@ -22,6 +22,7 @@
 #include <winioctl.h>
 
 #include <algorithm>
+#include <cstdint>
 #include <ctime>
 #include <thread>
 
@@ -90,8 +91,9 @@ WinClock::WinClock()
 
   HMODULE module = GetModuleHandle("kernel32.dll");
   if (module != NULL) {
-    GetSystemTimePreciseAsFileTime_ = (FnGetSystemTimePreciseAsFileTime)(
-        void*)GetProcAddress(module, "GetSystemTimePreciseAsFileTime");
+    GetSystemTimePreciseAsFileTime_ =
+        (FnGetSystemTimePreciseAsFileTime)(void*)GetProcAddress(
+            module, "GetSystemTimePreciseAsFileTime");
   }
 }
 

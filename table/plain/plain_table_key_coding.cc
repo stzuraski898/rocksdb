@@ -7,6 +7,7 @@
 #include "table/plain/plain_table_key_coding.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
 
 #include "db/dbformat.h"

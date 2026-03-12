@@ -12,6 +12,8 @@
 // which is a pity, it is a good test
 #if !defined(ROCKSDB_LITE)
 
+#include <cstdint>
+
 #include "db/db_test_util.h"
 #include "db/forward_iterator.h"
 #include "port/stack_trace.h"
@@ -317,8 +319,7 @@ TEST_P(DBTestTailingIterator, TailingIteratorDeletes) {
 
   // make sure we can read all new records using the existing iterator
   int count = 0;
-  for (; iter->Valid(); iter->Next(), ++count)
-    ;
+  for (; iter->Valid(); iter->Next(), ++count);
 
   ASSERT_EQ(count, num_records);
 }

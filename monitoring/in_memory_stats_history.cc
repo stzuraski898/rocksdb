@@ -8,6 +8,8 @@
 
 #include "monitoring/in_memory_stats_history.h"
 
+#include <cstdint>
+
 #include "db/db_impl/db_impl.h"
 
 namespace ROCKSDB_NAMESPACE {

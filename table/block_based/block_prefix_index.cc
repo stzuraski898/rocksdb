@@ -5,6 +5,7 @@
 
 #include "table/block_based/block_prefix_index.h"
 
+#include <cstdint>
 #include <vector>
 
 #include "memory/arena.h"

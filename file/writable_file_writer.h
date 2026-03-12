@@ -9,6 +9,7 @@
 
 #pragma once
 #include <atomic>
+#include <cstdint>
 #include <string>
 
 #include "db/version_edit.h"

@@ -7,6 +7,7 @@
 
 #include "utilities/transactions/pessimistic_transaction.h"
 
+#include <cstdint>
 #include <map>
 #include <set>
 #include <string>

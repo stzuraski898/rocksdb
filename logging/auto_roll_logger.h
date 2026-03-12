@@ -7,6 +7,7 @@
 // where enough posix functionality is available.
 
 #pragma once
+#include <cstdint>
 #include <list>
 #include <queue>
 #include <string>

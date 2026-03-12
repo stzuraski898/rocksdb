@@ -4,6 +4,7 @@
 //  (found in the LICENSE.Apache file in the root directory).
 //
 #include <algorithm>
+#include <cstdint>
 #include <vector>
 
 #include "db/db_test_util.h"

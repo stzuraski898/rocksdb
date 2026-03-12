@@ -8,6 +8,7 @@
 // found in the LICENSE file. See the AUTHORS file for names of contributors.
 
 #include <atomic>
+#include <cstdint>
 #include <limits>
 
 #include "db/db_impl/db_impl.h"

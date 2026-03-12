@@ -8,6 +8,8 @@
 // 128-bit hash gets it own header so that more popular hash.h doesn't
 // depend on math128.h
 
+#include <cstdint>
+
 #include "rocksdb/slice.h"
 #include "util/math128.h"
 

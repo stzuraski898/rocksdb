@@ -10,6 +10,7 @@
 
 #include <jni.h>
 
+#include <cstdint>
 #include <functional>
 
 #include "include/org_rocksdb_Transaction.h"

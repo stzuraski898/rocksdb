@@ -6,6 +6,7 @@
 #include "trace_replay/trace_replay.h"
 
 #include <chrono>
+#include <cstdint>
 #include <sstream>
 #include <thread>
 

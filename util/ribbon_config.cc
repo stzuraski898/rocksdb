@@ -5,6 +5,8 @@
 
 #include "util/ribbon_config.h"
 
+#include <cstdint>
+
 namespace ROCKSDB_NAMESPACE {
 
 namespace ribbon {

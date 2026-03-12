@@ -7,6 +7,8 @@
 
 #include "utilities/transactions/lock/point/point_lock_tracker.h"
 
+#include <cstdint>
+
 namespace ROCKSDB_NAMESPACE {
 
 namespace {

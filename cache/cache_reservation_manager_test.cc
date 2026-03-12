@@ -9,6 +9,7 @@
 #include "cache/cache_reservation_manager.h"
 
 #include <cstddef>
+#include <cstdint>
 #include <cstring>
 #include <memory>
 

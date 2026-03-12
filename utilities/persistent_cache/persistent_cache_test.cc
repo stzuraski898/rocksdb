@@ -10,6 +10,7 @@
 
 #include "utilities/persistent_cache/persistent_cache_test.h"
 
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <thread>

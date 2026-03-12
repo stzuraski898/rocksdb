@@ -7,6 +7,8 @@
 
 #include <stdint.h>
 
+#include <cstdint>
+
 #include "rocksdb/slice.h"
 
 namespace ROCKSDB_NAMESPACE {

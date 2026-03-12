@@ -9,6 +9,7 @@
 
 #include <assert.h>
 
+#include <cstdint>
 #include <list>
 #include <vector>
 

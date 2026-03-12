@@ -9,6 +9,7 @@
 
 #include "memtable/skiplist.h"
 
+#include <cstdint>
 #include <set>
 
 #include "memory/arena.h"

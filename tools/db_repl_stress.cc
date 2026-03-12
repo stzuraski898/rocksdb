@@ -5,6 +5,7 @@
 
 #ifndef ROCKSDB_LITE
 #ifndef GFLAGS
+#include <cstdint>
 #include <cstdio>
 int main() {
   fprintf(stderr, "Please install gflags to run rocksdb tools\n");

@@ -8,6 +8,7 @@
 // found in the LICENSE file. See the AUTHORS file for names of contributors.
 #include "rocksdb/stats_history.h"
 
+#include <cstdint>
 #include <limits>
 #include <string>
 #include <unordered_map>

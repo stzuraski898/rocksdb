@@ -6,6 +6,7 @@
 #include "db/write_controller.h"
 
 #include <array>
+#include <cstdint>
 #include <ratio>
 
 #include "rocksdb/system_clock.h"

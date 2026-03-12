@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <windows.h>
 
+#include <cstdint>
 #include <mutex>
 #include <string>
 

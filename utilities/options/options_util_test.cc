@@ -9,6 +9,7 @@
 
 #include <cctype>
 #include <cinttypes>
+#include <cstdint>
 #include <unordered_map>
 
 #include "env/mock_env.h"

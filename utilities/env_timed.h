@@ -5,6 +5,8 @@
 //
 
 #pragma once
+#include <cstdint>
+
 #include "rocksdb/file_system.h"
 namespace ROCKSDB_NAMESPACE {
 #ifndef ROCKSDB_LITE

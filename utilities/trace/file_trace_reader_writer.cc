@@ -5,6 +5,8 @@
 
 #include "utilities/trace/file_trace_reader_writer.h"
 
+#include <cstdint>
+
 #include "env/composite_env_wrapper.h"
 #include "file/random_access_file_reader.h"
 #include "file/writable_file_writer.h"

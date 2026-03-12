@@ -9,6 +9,7 @@
 
 #include "memtable/inlineskiplist.h"
 
+#include <cstdint>
 #include <set>
 #include <unordered_set>
 

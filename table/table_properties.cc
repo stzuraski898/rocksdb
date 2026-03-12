@@ -5,6 +5,8 @@
 
 #include "rocksdb/table_properties.h"
 
+#include <cstdint>
+
 #include "db/seqno_to_time_mapping.h"
 #include "port/malloc.h"
 #include "port/port.h"

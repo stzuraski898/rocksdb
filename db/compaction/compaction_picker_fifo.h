@@ -10,6 +10,8 @@
 #pragma once
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
+
 #include "db/compaction/compaction_picker.h"
 
 namespace ROCKSDB_NAMESPACE {

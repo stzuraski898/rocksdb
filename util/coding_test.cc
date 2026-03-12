@@ -9,6 +9,8 @@
 
 #include "util/coding.h"
 
+#include <cstdint>
+
 #include "test_util/testharness.h"
 
 namespace ROCKSDB_NAMESPACE {

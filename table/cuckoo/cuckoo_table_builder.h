@@ -7,6 +7,7 @@
 #ifndef ROCKSDB_LITE
 #include <stdint.h>
 
+#include <cstdint>
 #include <limits>
 #include <string>
 #include <utility>

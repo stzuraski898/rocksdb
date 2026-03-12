@@ -5,6 +5,7 @@
 
 #include "db/blob/blob_garbage_meter.h"
 
+#include <cstdint>
 #include <string>
 #include <vector>
 

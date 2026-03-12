@@ -5,6 +5,8 @@
 
 #include "monitoring/instrumented_mutex.h"
 
+#include <cstdint>
+
 #include "monitoring/perf_context_imp.h"
 #include "monitoring/thread_status_util.h"
 #include "rocksdb/system_clock.h"

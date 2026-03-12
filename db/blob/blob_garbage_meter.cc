@@ -5,6 +5,8 @@
 
 #include "db/blob/blob_garbage_meter.h"
 
+#include <cstdint>
+
 #include "db/blob/blob_index.h"
 #include "db/blob/blob_log_format.h"
 #include "db/dbformat.h"

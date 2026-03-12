@@ -11,6 +11,8 @@
 // the last "sync". It then checks for data loss errors by purposely dropping
 // file data (or entire files) not protected by a "sync".
 
+#include <cstdint>
+
 #include "db/db_impl/db_impl.h"
 #include "db/log_format.h"
 #include "db/version_set.h"

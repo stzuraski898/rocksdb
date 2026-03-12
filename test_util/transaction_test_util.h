@@ -7,6 +7,8 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
+
 #include "port/port.h"
 #include "rocksdb/options.h"
 #include "rocksdb/utilities/optimistic_transaction_db.h"

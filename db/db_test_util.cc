@@ -9,6 +9,8 @@
 
 #include "db/db_test_util.h"
 
+#include <cstdint>
+
 #include "cache/cache_reservation_manager.h"
 #include "db/forward_iterator.h"
 #include "env/mock_env.h"

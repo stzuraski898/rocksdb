@@ -5,6 +5,8 @@
 
 #include "util/timer.h"
 
+#include <cstdint>
+
 #include "db/db_test_util.h"
 #include "rocksdb/file_system.h"
 #include "test_util/mock_time_env.h"

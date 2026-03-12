@@ -4,12 +4,14 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+#include <cstdint>
+
 typedef struct __toku_dbt DBT;
 
 // port: this is currently not used
 struct simple_dbt {
   uint32_t len;
-  void *data;
+  void* data;
 };
 
 // engine status info
@@ -32,23 +34,23 @@ typedef enum {
 } toku_engine_status_include_type;
 
 typedef struct __toku_engine_status_row {
-  const char *keyname;  // info schema key, should not change across revisions
+  const char* keyname;  // info schema key, should not change across revisions
                         // without good reason
-  const char
-      *columnname;  // column for mysql, e.g. information_schema.global_status.
-                    // TOKUDB_ will automatically be prefixed.
-  const char *legend;  // the text that will appear at user interface
+  const char*
+      columnname;  // column for mysql, e.g. information_schema.global_status.
+                   // TOKUDB_ will automatically be prefixed.
+  const char* legend;  // the text that will appear at user interface
   toku_engine_status_display_type type;  // how to interpret the value
   toku_engine_status_include_type
       include;  // which kinds of callers should get read this row?
   union {
     double dnum;
     uint64_t num;
-    const char *str;
+    const char* str;
     char datebuf[26];
-    struct partitioned_counter *parcount;
+    struct partitioned_counter* parcount;
   } value;
-} * TOKU_ENGINE_STATUS_ROW, TOKU_ENGINE_STATUS_ROW_S;
+} *TOKU_ENGINE_STATUS_ROW, TOKU_ENGINE_STATUS_ROW_S;
 
 #define DB_BUFFER_SMALL -30999
 #define DB_LOCK_DEADLOCK -30995
@@ -62,11 +64,11 @@ typedef struct __toku_engine_status_row {
 /* PerconaFT specific error codes */
 #define TOKUDB_OUT_OF_LOCKS -100000
 
-typedef void (*lock_wait_callback)(void *arg, uint64_t requesting_txnid,
+typedef void (*lock_wait_callback)(void* arg, uint64_t requesting_txnid,
                                    uint64_t blocking_txnid);
 
 struct __toku_dbt {
-  void *data;
+  void* data;
   size_t size;
   size_t ulen;
   // One of DB_DBT_XXX flags

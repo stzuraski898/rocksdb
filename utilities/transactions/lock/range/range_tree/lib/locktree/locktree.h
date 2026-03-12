@@ -54,6 +54,7 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 #pragma once
 
 #include <atomic>
+#include <cstdint>
 
 #include "../db.h"
 #include "../ft/comparator.h"
@@ -80,20 +81,20 @@ class locktree_manager;
 class lock_request;
 class concurrent_tree;
 
-typedef int (*lt_create_cb)(locktree *lt, void *extra);
-typedef void (*lt_destroy_cb)(locktree *lt);
-typedef void (*lt_escalate_cb)(TXNID txnid, const locktree *lt,
-                               const range_buffer &buffer, void *extra);
+typedef int (*lt_create_cb)(locktree* lt, void* extra);
+typedef void (*lt_destroy_cb)(locktree* lt);
+typedef void (*lt_escalate_cb)(TXNID txnid, const locktree* lt,
+                               const range_buffer& buffer, void* extra);
 
-typedef bool (*lt_escalation_barrier_check_func)(const DBT *a, const DBT *b,
-                                                 void *extra);
+typedef bool (*lt_escalation_barrier_check_func)(const DBT* a, const DBT* b,
+                                                 void* extra);
 
 struct lt_counters {
   uint64_t wait_count, wait_time;
   uint64_t long_wait_count, long_wait_time;
   uint64_t timeout_count;
 
-  void add(const lt_counters &rhs) {
+  void add(const lt_counters& rhs) {
     wait_count += rhs.wait_count;
     wait_time += rhs.wait_time;
     long_wait_count += rhs.long_wait_count;
@@ -104,7 +105,7 @@ struct lt_counters {
 
 // Lock request state for some locktree
 struct lt_lock_request_info {
-  omt<lock_request *> pending_lock_requests;
+  omt<lock_request*> pending_lock_requests;
   std::atomic_bool pending_is_empty;
   toku_external_mutex_t mutex;
   bool should_retry_lock_requests;
@@ -129,7 +130,7 @@ class locktree_manager {
   //        escalate_cb, called after a locktree is escalated (with extra
   //        param)
   void create(lt_create_cb create_cb, lt_destroy_cb destroy_cb,
-              lt_escalate_cb escalate_cb, void *extra,
+              lt_escalate_cb escalate_cb, void* extra,
               toku_external_mutex_factory_t mutex_factory_arg);
 
   void destroy(void);
@@ -144,29 +145,29 @@ class locktree_manager {
   //         it is created. It will use the comparator for comparing keys. The
   //         on_create callback (passed to locktree_manager::create()) will be
   //         called with the given extra parameter.
-  locktree *get_lt(DICTIONARY_ID dict_id, const comparator &cmp,
-                   void *on_create_extra);
+  locktree* get_lt(DICTIONARY_ID dict_id, const comparator& cmp,
+                   void* on_create_extra);
 
-  void reference_lt(locktree *lt);
+  void reference_lt(locktree* lt);
 
   // effect: Releases one reference on a locktree. If the reference count
   // transitions
   //         to zero, the on_destroy callback is called before it gets
   //         destroyed.
-  void release_lt(locktree *lt);
+  void release_lt(locktree* lt);
 
   void get_status(LTM_STATUS status);
 
   // effect: calls the iterate function on each pending lock request
   // note: holds the manager's mutex
   typedef int (*lock_request_iterate_callback)(DICTIONARY_ID dict_id,
-                                               TXNID txnid, const DBT *left_key,
-                                               const DBT *right_key,
+                                               TXNID txnid, const DBT* left_key,
+                                               const DBT* right_key,
                                                TXNID blocking_txnid,
                                                uint64_t start_time,
-                                               void *extra);
+                                               void* extra);
   int iterate_pending_lock_requests(lock_request_iterate_callback cb,
-                                    void *extra);
+                                    void* extra);
 
   // effect: Determines if too many locks or too much memory is being used,
   //         Runs escalation on the manager if so.
@@ -189,7 +190,7 @@ class locktree_manager {
   void escalate_all_locktrees(void);
 
   // Escalate a set of locktrees
-  void escalate_locktrees(locktree **locktrees, int num_locktrees);
+  void escalate_locktrees(locktree** locktrees, int num_locktrees);
 
   // effect: calls the private function run_escalation(), only ok to
   //         do for tests.
@@ -201,7 +202,7 @@ class locktree_manager {
   // Add time t to the escalator's wait time statistics
   void add_escalator_wait_time(uint64_t t);
 
-  void kill_waiter(void *extra);
+  void kill_waiter(void* extra);
 
  private:
   static const uint64_t DEFAULT_MAX_LOCK_MEMORY = 64L * 1024 * 1024;
@@ -216,9 +217,9 @@ class locktree_manager {
   lt_create_cb m_lt_create_callback;
   lt_destroy_cb m_lt_destroy_callback;
   lt_escalate_cb m_lt_escalate_callback;
-  void *m_lt_escalate_callback_extra;
+  void* m_lt_escalate_callback_extra;
 
-  omt<locktree *> m_locktree_map;
+  omt<locktree*> m_locktree_map;
 
   toku_external_mutex_factory_t mutex_factory;
 
@@ -230,11 +231,11 @@ class locktree_manager {
   void mutex_unlock(void);
 
   // Manage the set of open locktrees
-  locktree *locktree_map_find(const DICTIONARY_ID &dict_id);
-  void locktree_map_put(locktree *lt);
-  void locktree_map_remove(locktree *lt);
+  locktree* locktree_map_find(const DICTIONARY_ID& dict_id);
+  void locktree_map_put(locktree* lt);
+  void locktree_map_remove(locktree* lt);
 
-  static int find_by_dict_id(locktree *const &lt, const DICTIONARY_ID &dict_id);
+  static int find_by_dict_id(locktree* const& lt, const DICTIONARY_ID& dict_id);
 
   void escalator_init(void);
   void escalator_destroy(void);
@@ -255,8 +256,8 @@ class locktree_manager {
    public:
     void create(void);
     void destroy(void);
-    void run(locktree_manager *mgr, void (*escalate_locktrees_fun)(void *extra),
-             void *extra);
+    void run(locktree_manager* mgr, void (*escalate_locktrees_fun)(void* extra),
+             void* extra);
 
    private:
     toku_mutex_t m_escalator_mutex;
@@ -287,8 +288,8 @@ class locktree_manager {
 class locktree {
  public:
   // effect: Creates a locktree
-  void create(locktree_manager *mgr, DICTIONARY_ID dict_id,
-              const comparator &cmp,
+  void create(locktree_manager* mgr, DICTIONARY_ID dict_id,
+              const comparator& cmp,
               toku_external_mutex_factory_t mutex_factory);
 
   void destroy(void);
@@ -311,8 +312,8 @@ class locktree {
   //          TOKUDB_OUT_OF_LOCKS.
   // note: Read locks cannot be shared between txnids, as one would expect.
   //       This is for simplicity since read locks are rare in MySQL.
-  int acquire_read_lock(TXNID txnid, const DBT *left_key, const DBT *right_key,
-                        txnid_set *conflicts, bool big_txn);
+  int acquire_read_lock(TXNID txnid, const DBT* left_key, const DBT* right_key,
+                        txnid_set* conflicts, bool big_txn);
 
   // effect: Attempts to grant a write lock for the range of keys between
   // [left_key, right_key]. returns: If the lock cannot be granted, return
@@ -320,31 +321,31 @@ class locktree {
   //          given conflicts set with the txnids that hold conflicting locks in
   //          the range. If the locktree cannot create more locks, return
   //          TOKUDB_OUT_OF_LOCKS.
-  int acquire_write_lock(TXNID txnid, const DBT *left_key, const DBT *right_key,
-                         txnid_set *conflicts, bool big_txn);
+  int acquire_write_lock(TXNID txnid, const DBT* left_key, const DBT* right_key,
+                         txnid_set* conflicts, bool big_txn);
 
   // effect: populate the conflicts set with the txnids that would preventing
   //         the given txnid from getting a lock on [left_key, right_key]
-  void get_conflicts(bool is_write_request, TXNID txnid, const DBT *left_key,
-                     const DBT *right_key, txnid_set *conflicts);
+  void get_conflicts(bool is_write_request, TXNID txnid, const DBT* left_key,
+                     const DBT* right_key, txnid_set* conflicts);
 
   // effect: Release all of the lock ranges represented by the range buffer for
   // a txnid.
-  void release_locks(TXNID txnid, const range_buffer *ranges,
+  void release_locks(TXNID txnid, const range_buffer* ranges,
                      bool all_trx_locks_hint = false);
 
   // effect: Runs escalation on this locktree
-  void escalate(lt_escalate_cb after_escalate_callback, void *extra);
+  void escalate(lt_escalate_cb after_escalate_callback, void* extra);
 
   // returns: The userdata associated with this locktree, or null if it has not
   // been set.
-  void *get_userdata(void) const;
+  void* get_userdata(void) const;
 
-  void set_userdata(void *userdata);
+  void set_userdata(void* userdata);
 
-  locktree_manager *get_manager(void) const;
+  locktree_manager* get_manager(void) const;
 
-  void set_comparator(const comparator &cmp);
+  void set_comparator(const comparator& cmp);
 
   // Set the user-provided Lock Escalation Barrier check function and its
   // argument
@@ -358,9 +359,9 @@ class locktree {
   // This method sets the user-provided barrier check function and its
   // parameter.
   void set_escalation_barrier_func(lt_escalation_barrier_check_func func,
-                                   void *extra);
+                                   void* extra);
 
-  int compare(const locktree *lt) const;
+  int compare(const locktree* lt) const;
 
   DICTIONARY_ID get_dict_id() const;
 
@@ -369,15 +370,15 @@ class locktree {
   // something less opaque than usual to strike a tradeoff between
   // abstraction and code complexity. It is still fairly abstract
   // since the lock_request object is opaque
-  struct lt_lock_request_info *get_lock_request_info(void);
+  struct lt_lock_request_info* get_lock_request_info(void);
 
-  typedef void (*dump_callback)(void *cdata, const DBT *left, const DBT *right,
+  typedef void (*dump_callback)(void* cdata, const DBT* left, const DBT* right,
                                 TXNID txnid, bool is_shared,
-                                TxnidVector *owners);
-  void dump_locks(void *cdata, dump_callback cb);
+                                TxnidVector* owners);
+  void dump_locks(void* cdata, dump_callback cb);
 
  private:
-  locktree_manager *m_mgr;
+  locktree_manager* m_mgr;
   DICTIONARY_ID m_dict_id;
   uint32_t m_reference_count;
 
@@ -391,11 +392,11 @@ class locktree {
   comparator m_cmp;
 
   lt_escalation_barrier_check_func m_escalation_barrier;
-  void *m_escalation_barrier_arg;
+  void* m_escalation_barrier_arg;
 
-  concurrent_tree *m_rangetree;
+  concurrent_tree* m_rangetree;
 
-  void *m_userdata;
+  void* m_userdata;
   struct lt_lock_request_info m_lock_request_info;
 
   // psergey-todo:
@@ -497,7 +498,7 @@ class locktree {
 
   // effect: append a range to the sto buffer
   // requires: m_sto_txnid is valid
-  void sto_append(const DBT *left_key, const DBT *right_key,
+  void sto_append(const DBT* left_key, const DBT* right_key,
                   bool is_write_request);
 
   // effect: ends the single txnid optimization, releaseing any memory
@@ -511,8 +512,8 @@ class locktree {
   //         into the rangetree, calling sto_end(), and then setting the
   //         sto_score back to zero.
   // requires: m_sto_txnid is valid
-  void sto_end_early(void *prepared_lkr);
-  void sto_end_early_no_accounting(void *prepared_lkr);
+  void sto_end_early(void* prepared_lkr);
+  void sto_end_early_no_accounting(void* prepared_lkr);
 
   // params: prepared_lkr is a void * to a prepared locked keyrange. we can't
   // use
@@ -524,7 +525,7 @@ class locktree {
   // requires: m_sto_txnid is valid
   // effect: migrates each lock in the single txnid buffer into the locktree's
   //         rangetree, notifying the memory tracker as necessary.
-  void sto_migrate_buffer_ranges_to_tree(void *prepared_lkr);
+  void sto_migrate_buffer_ranges_to_tree(void* prepared_lkr);
 
   // effect: If m_sto_txnid is valid, then release the txnid's locks
   //         by ending the optimization.
@@ -540,8 +541,8 @@ class locktree {
   //        into the rangetree and end the optimization, setting the score
   //        back to zero.
   // returns: true if the lock was acquired for this txnid
-  bool sto_try_acquire(void *prepared_lkr, TXNID txnid, const DBT *left_key,
-                       const DBT *right_key, bool is_write_request);
+  bool sto_try_acquire(void* prepared_lkr, TXNID txnid, const DBT* left_key,
+                       const DBT* right_key, bool is_write_request);
 
   // Effect:
   //  Provides a hook for a helgrind suppression.
@@ -555,18 +556,18 @@ class locktree {
   //  m_sto_score
   int sto_get_score_unsafe(void) const;
 
-  void remove_overlapping_locks_for_txnid(TXNID txnid, const DBT *left_key,
-                                          const DBT *right_key);
+  void remove_overlapping_locks_for_txnid(TXNID txnid, const DBT* left_key,
+                                          const DBT* right_key);
 
-  int acquire_lock_consolidated(void *prepared_lkr, TXNID txnid,
-                                const DBT *left_key, const DBT *right_key,
-                                bool is_write_request, txnid_set *conflicts);
+  int acquire_lock_consolidated(void* prepared_lkr, TXNID txnid,
+                                const DBT* left_key, const DBT* right_key,
+                                bool is_write_request, txnid_set* conflicts);
 
-  int acquire_lock(bool is_write_request, TXNID txnid, const DBT *left_key,
-                   const DBT *right_key, txnid_set *conflicts);
+  int acquire_lock(bool is_write_request, TXNID txnid, const DBT* left_key,
+                   const DBT* right_key, txnid_set* conflicts);
 
-  int try_acquire_lock(bool is_write_request, TXNID txnid, const DBT *left_key,
-                       const DBT *right_key, txnid_set *conflicts,
+  int try_acquire_lock(bool is_write_request, TXNID txnid, const DBT* left_key,
+                       const DBT* right_key, txnid_set* conflicts,
                        bool big_txn);
 
   friend class locktree_unit_test;

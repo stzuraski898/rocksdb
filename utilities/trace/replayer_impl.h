@@ -7,6 +7,7 @@
 #ifndef ROCKSDB_LITE
 
 #include <atomic>
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <mutex>

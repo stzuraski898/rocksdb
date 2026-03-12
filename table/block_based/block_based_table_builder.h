@@ -11,6 +11,7 @@
 #include <stdint.h>
 
 #include <array>
+#include <cstdint>
 #include <limits>
 #include <string>
 #include <utility>

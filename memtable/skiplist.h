@@ -35,6 +35,7 @@
 #include <stdlib.h>
 
 #include <atomic>
+#include <cstdint>
 
 #include "memory/allocator.h"
 #include "port/port.h"

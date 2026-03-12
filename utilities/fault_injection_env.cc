@@ -13,6 +13,7 @@
 
 #include "utilities/fault_injection_env.h"
 
+#include <cstdint>
 #include <functional>
 #include <utility>
 

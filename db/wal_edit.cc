@@ -5,6 +5,8 @@
 
 #include "db/wal_edit.h"
 
+#include <cstdint>
+
 #include "rocksdb/slice.h"
 #include "rocksdb/status.h"
 #include "util/coding.h"

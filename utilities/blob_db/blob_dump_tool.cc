@@ -9,6 +9,7 @@
 #include <stdio.h>
 
 #include <cinttypes>
+#include <cstdint>
 #include <iostream>
 #include <memory>
 #include <string>

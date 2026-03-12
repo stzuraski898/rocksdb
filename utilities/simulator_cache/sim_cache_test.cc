@@ -5,6 +5,7 @@
 
 #include "rocksdb/utilities/sim_cache.h"
 
+#include <cstdint>
 #include <cstdlib>
 
 #include "db/db_test_util.h"

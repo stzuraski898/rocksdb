@@ -8,6 +8,7 @@
 #ifndef ROCKSDB_LITE
 
 #include <array>
+#include <cstdint>
 
 #include "rocksdb/slice.h"
 #include "table/plain/plain_table_reader.h"

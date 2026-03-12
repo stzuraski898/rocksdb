@@ -5,6 +5,8 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
+
 #include "db/db_impl/db_impl.h"
 #include "rocksdb/cache.h"
 #include "rocksdb/table.h"

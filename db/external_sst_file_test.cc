@@ -5,6 +5,7 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <functional>
 
 #include "db/db_test_util.h"

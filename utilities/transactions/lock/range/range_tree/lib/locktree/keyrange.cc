@@ -55,13 +55,15 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #include "keyrange.h"
 
+#include <cstdint>
+
 #include "../util/dbt.h"
 
 namespace toku {
 
 // create a keyrange by borrowing the left and right dbt
 // pointers. no memory is copied. no checks for infinity needed.
-void keyrange::create(const DBT *left, const DBT *right) {
+void keyrange::create(const DBT* left, const DBT* right) {
   init_empty();
   m_left_key = left;
   m_right_key = right;
@@ -74,7 +76,7 @@ void keyrange::destroy(void) {
 }
 
 // create a keyrange by copying the keys from the given range.
-void keyrange::create_copy(const keyrange &range) {
+void keyrange::create_copy(const keyrange& range) {
   // start with an initialized, empty range
   init_empty();
 
@@ -93,9 +95,9 @@ void keyrange::create_copy(const keyrange &range) {
 // extend this keyrange by choosing the leftmost and rightmost
 // endpoints between this range and the given. replaced keys
 // in this range are freed and inherited keys are copied.
-void keyrange::extend(const comparator &cmp, const keyrange &range) {
-  const DBT *range_left = range.get_left_key();
-  const DBT *range_right = range.get_right_key();
+void keyrange::extend(const comparator& cmp, const keyrange& range) {
+  const DBT* range_left = range.get_left_key();
+  const DBT* range_right = range.get_right_key();
   if (cmp(range_left, get_left_key()) < 0) {
     replace_left_key(range_left);
   }
@@ -110,14 +112,14 @@ void keyrange::extend(const comparator &cmp, const keyrange &range) {
 //     it complicates things for little gain.
 // - the size of the keyrange class itself
 uint64_t keyrange::get_memory_size(void) const {
-  const DBT *left_key = get_left_key();
-  const DBT *right_key = get_right_key();
+  const DBT* left_key = get_left_key();
+  const DBT* right_key = get_right_key();
   return left_key->size + right_key->size + sizeof(keyrange);
 }
 
 // compare ranges.
-keyrange::comparison keyrange::compare(const comparator &cmp,
-                                       const keyrange &range) const {
+keyrange::comparison keyrange::compare(const comparator& cmp,
+                                       const keyrange& range) const {
   if (cmp(get_right_key(), range.get_left_key()) < 0) {
     return comparison::LESS_THAN;
   } else if (cmp(get_left_key(), range.get_right_key()) > 0) {
@@ -130,7 +132,7 @@ keyrange::comparison keyrange::compare(const comparator &cmp,
   }
 }
 
-bool keyrange::overlaps(const comparator &cmp, const keyrange &range) const {
+bool keyrange::overlaps(const comparator& cmp, const keyrange& range) const {
   // equality is a stronger form of overlapping.
   // so two ranges "overlap" if they're either equal or just overlapping.
   comparison c = compare(cmp, range);
@@ -151,7 +153,7 @@ void keyrange::init_empty(void) {
   m_point_range = false;
 }
 
-const DBT *keyrange::get_left_key(void) const {
+const DBT* keyrange::get_left_key(void) const {
   if (m_left_key) {
     return m_left_key;
   } else {
@@ -159,7 +161,7 @@ const DBT *keyrange::get_left_key(void) const {
   }
 }
 
-const DBT *keyrange::get_right_key(void) const {
+const DBT* keyrange::get_right_key(void) const {
   if (m_right_key) {
     return m_right_key;
   } else {
@@ -170,7 +172,7 @@ const DBT *keyrange::get_right_key(void) const {
 // copy the given once and set both the left and right pointers.
 // optimization for point ranges, so the left and right ranges
 // are not copied twice.
-void keyrange::set_both_keys(const DBT *key) {
+void keyrange::set_both_keys(const DBT* key) {
   if (toku_dbt_is_infinite(key)) {
     m_left_key = key;
     m_right_key = key;
@@ -182,7 +184,7 @@ void keyrange::set_both_keys(const DBT *key) {
 }
 
 // destroy the current left key. set and possibly copy the new one
-void keyrange::replace_left_key(const DBT *key) {
+void keyrange::replace_left_key(const DBT* key) {
   // a little magic:
   //
   // if this is a point range, then the left and right keys share
@@ -206,7 +208,7 @@ void keyrange::replace_left_key(const DBT *key) {
 }
 
 // destroy the current right key. set and possibly copy the new one
-void keyrange::replace_right_key(const DBT *key) {
+void keyrange::replace_right_key(const DBT* key) {
   toku_destroy_dbt(&m_right_key_copy);
   if (toku_dbt_is_infinite(key)) {
     m_right_key = key;

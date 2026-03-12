@@ -9,6 +9,7 @@
 
 #include <chrono>
 #include <cinttypes>
+#include <cstdint>
 #include <iostream>
 #include <map>
 #include <memory>

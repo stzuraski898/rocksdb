@@ -3,6 +3,7 @@
    found in the LICENSE file. See the AUTHORS file for names of contributors. */
 // Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved.
 
+#include <cstdint>
 #include <stdio.h>
 
 #ifndef ROCKSDB_LITE  // Lite does not support C API

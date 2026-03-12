@@ -5,6 +5,7 @@
 
 #include "monitoring/thread_status_updater.h"
 
+#include <cstdint>
 #include <memory>
 
 #include "port/likely.h"

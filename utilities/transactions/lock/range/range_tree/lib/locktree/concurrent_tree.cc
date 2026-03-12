@@ -55,10 +55,12 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #include "concurrent_tree.h"
 
+#include <cstdint>
+
 // PORT #include <toku_assert.h>
 namespace toku {
 
-void concurrent_tree::create(const comparator *cmp) {
+void concurrent_tree::create(const comparator* cmp) {
   // start with an empty root node. we do this instead of
   // setting m_root to null so there's always a root to lock
   m_root.create_root(cmp);
@@ -72,24 +74,24 @@ uint64_t concurrent_tree::get_insertion_memory_overhead(void) {
   return sizeof(treenode);
 }
 
-void concurrent_tree::locked_keyrange::prepare(concurrent_tree *tree) {
+void concurrent_tree::locked_keyrange::prepare(concurrent_tree* tree) {
   // the first step in acquiring a locked keyrange is locking the root
-  treenode *const root = &tree->m_root;
+  treenode* const root = &tree->m_root;
   m_tree = tree;
   m_subtree = root;
   m_range = keyrange::get_infinite_range();
   root->mutex_lock();
 }
 
-void concurrent_tree::locked_keyrange::acquire(const keyrange &range) {
-  treenode *const root = &m_tree->m_root;
+void concurrent_tree::locked_keyrange::acquire(const keyrange& range) {
+  treenode* const root = &m_tree->m_root;
 
-  treenode *subtree;
+  treenode* subtree;
   if (root->is_empty() || root->range_overlaps(range)) {
     subtree = root;
   } else {
     // we do not have a precomputed comparison hint, so pass null
-    const keyrange::comparison *cmp_hint = nullptr;
+    const keyrange::comparison* cmp_hint = nullptr;
     subtree = root->find_node_with_overlapping_child(range, cmp_hint);
   }
 
@@ -99,7 +101,7 @@ void concurrent_tree::locked_keyrange::acquire(const keyrange &range) {
   m_subtree = subtree;
 }
 
-bool concurrent_tree::locked_keyrange::add_shared_owner(const keyrange &range,
+bool concurrent_tree::locked_keyrange::add_shared_owner(const keyrange& range,
                                                         TXNID new_owner) {
   return m_subtree->insert(range, new_owner, /*is_shared*/ true);
 }
@@ -108,7 +110,7 @@ void concurrent_tree::locked_keyrange::release(void) {
   m_subtree->mutex_unlock();
 }
 
-void concurrent_tree::locked_keyrange::insert(const keyrange &range,
+void concurrent_tree::locked_keyrange::insert(const keyrange& range,
                                               TXNID txnid, bool is_shared) {
   // empty means no children, and only the root should ever be empty
   if (m_subtree->is_empty()) {
@@ -118,10 +120,10 @@ void concurrent_tree::locked_keyrange::insert(const keyrange &range,
   }
 }
 
-void concurrent_tree::locked_keyrange::remove(const keyrange &range,
+void concurrent_tree::locked_keyrange::remove(const keyrange& range,
                                               TXNID txnid) {
   invariant(!m_subtree->is_empty());
-  treenode *new_subtree = m_subtree->remove(range, txnid);
+  treenode* new_subtree = m_subtree->remove(range, txnid);
   // if removing range changed the root of the subtree,
   // then the subtree must be the root of the entire tree.
   if (new_subtree == nullptr) {

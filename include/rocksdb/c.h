@@ -67,6 +67,8 @@ extern "C" {
 #include <stddef.h>
 #include <stdint.h>
 
+#include <cstdint>
+
 /* Exported types */
 
 typedef struct rocksdb_t rocksdb_t;
@@ -2137,7 +2139,7 @@ rocksdb_slicetransform_create(
     unsigned char (*in_range)(void*, const char* key, size_t length),
     const char* (*name)(void*));
 extern ROCKSDB_LIBRARY_API rocksdb_slicetransform_t*
-    rocksdb_slicetransform_create_fixed_prefix(size_t);
+rocksdb_slicetransform_create_fixed_prefix(size_t);
 extern ROCKSDB_LIBRARY_API rocksdb_slicetransform_t*
 rocksdb_slicetransform_create_noop(void);
 extern ROCKSDB_LIBRARY_API void rocksdb_slicetransform_destroy(

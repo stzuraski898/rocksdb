@@ -3,6 +3,8 @@
 //  COPYING file in the root directory) and Apache 2.0 License
 //  (found in the LICENSE.Apache file in the root directory).
 //
+#include <cstdint>
+
 #include "env/composite_env_wrapper.h"
 #include "rocksdb/utilities/options_type.h"
 #include "util/string_util.h"

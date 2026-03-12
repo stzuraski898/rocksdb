@@ -55,6 +55,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 
 #include <stdlib.h>
 
+#include <cstdint>
+
 #include "toku_portability.h"
 
 /* Percona memory allocation functions and macros.
@@ -68,19 +70,19 @@ void toku_memory_shutdown(void) __attribute__((destructor));
 // Everything should call toku_malloc() instead of malloc(), and toku_calloc()
 // instead of calloc() That way the tests can can, e.g.,  replace the malloc
 // function using toku_set_func_malloc().
-void *toku_calloc(size_t nmemb, size_t size)
+void* toku_calloc(size_t nmemb, size_t size)
     __attribute__((__visibility__("default")));
-void *toku_xcalloc(size_t nmemb, size_t size)
+void* toku_xcalloc(size_t nmemb, size_t size)
     __attribute__((__visibility__("default")));
-void *toku_malloc(size_t size) __attribute__((__visibility__("default")));
-void *toku_malloc_aligned(size_t alignment, size_t size)
+void* toku_malloc(size_t size) __attribute__((__visibility__("default")));
+void* toku_malloc_aligned(size_t alignment, size_t size)
     __attribute__((__visibility__("default")));
 
 // xmalloc aborts instead of return NULL if we run out of memory
-void *toku_xmalloc(size_t size) __attribute__((__visibility__("default")));
-void *toku_xrealloc(void *, size_t size)
+void* toku_xmalloc(size_t size) __attribute__((__visibility__("default")));
+void* toku_xrealloc(void*, size_t size)
     __attribute__((__visibility__("default")));
-void *toku_xmalloc_aligned(size_t alignment, size_t size)
+void* toku_xmalloc_aligned(size_t alignment, size_t size)
     __attribute__((__visibility__("default")));
 // Effect: Perform a os_malloc_aligned(size) with the additional property that
 // the returned pointer is a multiple of ALIGNMENT.
@@ -88,9 +90,9 @@ void *toku_xmalloc_aligned(size_t alignment, size_t size)
 //  code). If the alloc_aligned function has been set then call it instead.
 // Requires: alignment is a power of two.
 
-void toku_free(void *) __attribute__((__visibility__("default")));
+void toku_free(void*) __attribute__((__visibility__("default")));
 
-size_t toku_malloc_usable_size(void *p)
+size_t toku_malloc_usable_size(void* p)
     __attribute__((__visibility__("default")));
 
 /* MALLOC is a macro that helps avoid a common error:
@@ -144,18 +146,18 @@ size_t toku_malloc_usable_size(void *p)
   } while (0)
 
 /* Copy memory.  Analogous to strdup() */
-void *toku_memdup(const void *v, size_t len);
+void* toku_memdup(const void* v, size_t len);
 /* Toku-version of strdup.  Use this so that it calls toku_malloc() */
-char *toku_strdup(const char *s) __attribute__((__visibility__("default")));
+char* toku_strdup(const char* s) __attribute__((__visibility__("default")));
 /* Toku-version of strndup.  Use this so that it calls toku_malloc() */
-char *toku_strndup(const char *s, size_t n)
+char* toku_strndup(const char* s, size_t n)
     __attribute__((__visibility__("default")));
 /* Copy memory.  Analogous to strdup() Crashes instead of returning NULL */
-void *toku_xmemdup(const void *v, size_t len)
+void* toku_xmemdup(const void* v, size_t len)
     __attribute__((__visibility__("default")));
 /* Toku-version of strdup.  Use this so that it calls toku_xmalloc()  Crashes
  * instead of returning NULL */
-char *toku_xstrdup(const char *s) __attribute__((__visibility__("default")));
+char* toku_xstrdup(const char* s) __attribute__((__visibility__("default")));
 
 void toku_malloc_cleanup(
     void); /* Before exiting, call this function to free up any internal data
@@ -169,11 +171,11 @@ void toku_memory_check_all_free(void);
  * simply use valgrind. */
 void toku_do_memory_check(void);
 
-typedef void *(*malloc_fun_t)(size_t);
-typedef void (*free_fun_t)(void *);
-typedef void *(*realloc_fun_t)(void *, size_t);
-typedef void *(*malloc_aligned_fun_t)(size_t /*alignment*/, size_t /*size*/);
-typedef void *(*realloc_aligned_fun_t)(size_t /*alignment*/, void * /*pointer*/,
+typedef void* (*malloc_fun_t)(size_t);
+typedef void (*free_fun_t)(void*);
+typedef void* (*realloc_fun_t)(void*, size_t);
+typedef void* (*malloc_aligned_fun_t)(size_t /*alignment*/, size_t /*size*/);
+typedef void* (*realloc_aligned_fun_t)(size_t /*alignment*/, void* /*pointer*/,
                                        size_t /*size*/);
 
 void toku_set_func_malloc(malloc_fun_t f);
@@ -199,7 +201,7 @@ typedef struct memory_status {
   volatile uint64_t
       max_in_use;  // maximum memory footprint (used - freed), approximate (not
                    // worth threadsafety overhead for exact)
-  const char *mallocator_version;
+  const char* mallocator_version;
   uint64_t mmap_threshold;
 } LOCAL_MEMORY_STATUS_S, *LOCAL_MEMORY_STATUS;
 
@@ -212,4 +214,4 @@ size_t toku_memory_footprint_given_usable_size(size_t touched, size_t usable);
 // Effect: Return an estimate how how much space an object is using, possibly by
 //   using toku_malloc_usable_size(p).
 //   If p is NULL then returns 0.
-size_t toku_memory_footprint(void *p, size_t touched);
+size_t toku_memory_footprint(void* p, size_t touched);

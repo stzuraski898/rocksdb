@@ -9,6 +9,8 @@
 //
 
 #ifdef GFLAGS
+#include <cstdint>
+
 #include "db_stress_tool/db_stress_common.h"
 #include "utilities/fault_injection_fs.h"
 

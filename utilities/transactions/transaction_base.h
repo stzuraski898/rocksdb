@@ -7,6 +7,7 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <stack>
 #include <string>
 #include <vector>
@@ -199,8 +200,7 @@ class TransactionBaseImpl : public Transaction {
 
   WriteBatchWithIndex* GetWriteBatch() override;
 
-  virtual void SetLockTimeout(int64_t /*timeout*/) override { /* Do nothing */
-  }
+  virtual void SetLockTimeout(int64_t /*timeout*/) override { /* Do nothing */ }
 
   const Snapshot* GetSnapshot() const override {
     // will return nullptr when there is no snapshot

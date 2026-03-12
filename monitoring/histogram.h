@@ -9,6 +9,7 @@
 
 #pragma once
 #include <cassert>
+#include <cstdint>
 #include <map>
 #include <mutex>
 #include <string>
@@ -88,7 +89,7 @@ struct HistogramStat {
 class Histogram {
  public:
   Histogram() {}
-  virtual ~Histogram(){};
+  virtual ~Histogram() {};
 
   virtual void Clear() = 0;
   virtual bool Empty() const = 0;

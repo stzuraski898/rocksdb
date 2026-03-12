@@ -11,6 +11,7 @@
 
 #include <jni.h>
 
+#include <cstdint>
 #include <memory>
 
 #include "rocksdb/trace_reader_writer.h"

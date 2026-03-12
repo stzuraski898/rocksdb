@@ -6,6 +6,7 @@
 #include "file/file_util.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
 
 #include "file/random_access_file_reader.h"

@@ -11,6 +11,8 @@
 
 #include "port/win/io_win.h"
 
+#include <cstdint>
+
 #include "env_win.h"
 #include "monitoring/iostats_context_imp.h"
 #include "test_util/sync_point.h"

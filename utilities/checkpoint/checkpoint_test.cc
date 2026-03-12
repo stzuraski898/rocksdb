@@ -11,6 +11,8 @@
 #ifndef ROCKSDB_LITE
 #include "rocksdb/utilities/checkpoint.h"
 
+#include <cstdint>
+
 #ifndef OS_WIN
 #include <unistd.h>
 #endif

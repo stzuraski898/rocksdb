@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <cinttypes>
+#include <cstdint>
 #include <thread>
 #include <vector>
 

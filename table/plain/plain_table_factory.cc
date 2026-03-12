@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include <cstdint>
 #include <memory>
 
 #include "db/dbformat.h"

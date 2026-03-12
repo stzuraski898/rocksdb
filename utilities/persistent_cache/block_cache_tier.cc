@@ -6,6 +6,7 @@
 
 #include "utilities/persistent_cache/block_cache_tier.h"
 
+#include <cstdint>
 #include <utility>
 #include <vector>
 

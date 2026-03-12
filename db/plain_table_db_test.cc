@@ -10,6 +10,7 @@
 #ifndef ROCKSDB_LITE
 
 #include <algorithm>
+#include <cstdint>
 #include <set>
 
 #include "db/db_impl/db_impl.h"

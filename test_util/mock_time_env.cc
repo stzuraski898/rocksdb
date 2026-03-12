@@ -5,6 +5,8 @@
 
 #include "test_util/mock_time_env.h"
 
+#include <cstdint>
+
 #include "test_util/sync_point.h"
 
 namespace ROCKSDB_NAMESPACE {

@@ -6,6 +6,7 @@
 #pragma once
 
 #include <cmath>
+#include <cstdint>
 
 #include "port/port.h"  // for PREFETCH
 #include "util/fastrange.h"

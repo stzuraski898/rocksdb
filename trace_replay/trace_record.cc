@@ -5,6 +5,7 @@
 
 #include "rocksdb/trace_record.h"
 
+#include <cstdint>
 #include <utility>
 
 #include "rocksdb/db.h"

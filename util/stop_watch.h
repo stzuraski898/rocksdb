@@ -4,6 +4,8 @@
 //  (found in the LICENSE.Apache file in the root directory).
 //
 #pragma once
+#include <cstdint>
+
 #include "monitoring/statistics.h"
 #include "rocksdb/system_clock.h"
 

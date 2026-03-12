@@ -9,6 +9,7 @@
 
 #include "util/hash.h"
 
+#include <cstdint>
 #include <string>
 
 #include "port/lang.h"

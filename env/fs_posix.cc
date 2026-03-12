@@ -10,6 +10,8 @@
 #if !defined(OS_WIN)
 
 #include <dirent.h>
+
+#include <cstdint>
 #ifndef ROCKSDB_NO_DYNAMIC_EXTENSION
 #include <dlfcn.h>
 #endif

@@ -9,6 +9,8 @@
 
 #include "db/db_with_timestamp_test_util.h"
 
+#include <cstdint>
+
 namespace ROCKSDB_NAMESPACE {
 std::string DBBasicTestWithTimestampBase::Key1(uint64_t k) {
   std::string ret;

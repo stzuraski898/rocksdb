@@ -6,6 +6,7 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <unordered_map>

@@ -12,6 +12,8 @@
 #include "port/port_posix.h"
 
 #include <assert.h>
+
+#include <cstdint>
 #if defined(__i386__) || defined(__x86_64__)
 #include <cpuid.h>
 #endif

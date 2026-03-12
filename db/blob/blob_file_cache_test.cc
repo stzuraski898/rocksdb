@@ -6,6 +6,7 @@
 #include "db/blob/blob_file_cache.h"
 
 #include <cassert>
+#include <cstdint>
 #include <string>
 
 #include "db/blob/blob_log_format.h"

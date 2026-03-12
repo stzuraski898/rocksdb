@@ -10,6 +10,7 @@
 
 #include <jni.h>
 
+#include <cstdint>
 #include <string>
 
 #include "include/org_rocksdb_PersistentCache.h"

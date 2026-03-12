@@ -5,6 +5,8 @@
 
 #include "table/block_fetcher.h"
 
+#include <cstdint>
+
 #include "db/table_properties_collector.h"
 #include "file/file_util.h"
 #include "options/options_helper.h"

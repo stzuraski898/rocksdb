@@ -10,6 +10,8 @@
 
 #include <stdint.h>
 
+#include <cstdint>
+
 #include "file/random_access_file_reader.h"
 #include "port/stack_trace.h"
 #include "rocksdb/convenience.h"

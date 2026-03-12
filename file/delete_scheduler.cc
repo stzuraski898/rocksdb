@@ -8,6 +8,7 @@
 #include "file/delete_scheduler.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <thread>
 #include <vector>
 

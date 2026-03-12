@@ -5,6 +5,7 @@
 
 #pragma once
 #include <cassert>
+#include <cstdint>
 #include <unordered_map>
 
 #include "port/port.h"

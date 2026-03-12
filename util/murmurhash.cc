@@ -11,6 +11,8 @@
 */
 #include "murmurhash.h"
 
+#include <cstdint>
+
 #include "port/lang.h"
 
 #if defined(__x86_64__)

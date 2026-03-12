@@ -6,6 +6,7 @@
 #include "file/sst_file_manager_impl.h"
 
 #include <cinttypes>
+#include <cstdint>
 #include <vector>
 
 #include "db/db_impl/db_impl.h"

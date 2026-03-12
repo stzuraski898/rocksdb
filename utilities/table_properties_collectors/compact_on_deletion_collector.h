@@ -6,6 +6,8 @@
 #pragma once
 
 #ifndef ROCKSDB_LITE
+#include <cstdint>
+
 #include "rocksdb/utilities/table_properties_collectors.h"
 namespace ROCKSDB_NAMESPACE {
 

@@ -6,6 +6,7 @@
 #include "rocksdb/utilities/sim_cache.h"
 
 #include <atomic>
+#include <cstdint>
 #include <iomanip>
 
 #include "file/writable_file_writer.h"

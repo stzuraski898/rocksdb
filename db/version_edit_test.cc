@@ -9,6 +9,8 @@
 
 #include "db/version_edit.h"
 
+#include <cstdint>
+
 #include "db/blob/blob_index.h"
 #include "rocksdb/advanced_options.h"
 #include "table/unique_id_impl.h"

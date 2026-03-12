@@ -13,6 +13,7 @@
 #include <fcntl.h>
 
 #include <algorithm>
+#include <cstdint>
 #include <set>
 #include <thread>
 #include <unordered_set>

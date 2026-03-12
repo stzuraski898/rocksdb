@@ -10,6 +10,8 @@
 #ifdef GFLAGS
 #include "db_stress_tool/multi_ops_txns_stress.h"
 
+#include <cstdint>
+
 #include "rocksdb/utilities/write_batch_with_index.h"
 #include "util/defer.h"
 #include "utilities/fault_injection_fs.h"

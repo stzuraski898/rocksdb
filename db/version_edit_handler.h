@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "db/version_builder.h"
 #include "db/version_edit.h"
 #include "db/version_set.h"

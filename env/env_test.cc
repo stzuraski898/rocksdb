@@ -9,6 +9,8 @@
 
 #ifndef OS_WIN
 #include <sys/ioctl.h>
+
+#include <cstdint>
 #endif
 
 #if defined(ROCKSDB_IOURING_PRESENT)

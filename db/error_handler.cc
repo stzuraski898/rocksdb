@@ -5,6 +5,8 @@
 //
 #include "db/error_handler.h"
 
+#include <cstdint>
+
 #include "db/db_impl/db_impl.h"
 #include "db/event_helpers.h"
 #include "file/sst_file_manager_impl.h"

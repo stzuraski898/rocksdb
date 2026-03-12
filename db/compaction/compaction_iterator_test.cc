@@ -5,6 +5,7 @@
 
 #include "db/compaction/compaction_iterator.h"
 
+#include <cstdint>
 #include <string>
 #include <vector>
 

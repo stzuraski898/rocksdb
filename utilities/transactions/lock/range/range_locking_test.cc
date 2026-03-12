@@ -7,6 +7,7 @@
 #ifndef OS_WIN
 
 #include <algorithm>
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <thread>

@@ -7,6 +7,7 @@
 
 #ifndef ROCKSDB_LITE
 
+#include <cstdint>
 #include <utility>
 
 #include "rocksdb/file_system.h"

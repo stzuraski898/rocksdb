@@ -8,6 +8,7 @@
 // found in the LICENSE file. See the AUTHORS file for names of contributors.
 
 #pragma once
+#include <cstdint>
 #include <vector>
 
 #include "db/dbformat.h"

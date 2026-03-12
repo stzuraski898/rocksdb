@@ -56,6 +56,8 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 #include <stdlib.h>
 #include <string.h>
 
+#include <cstdint>
+
 #include "../portability/toku_pthread.h"
 #include "../util/status.h"
 #include "lock_request.h"
@@ -64,7 +66,7 @@ Copyright (c) 2006, 2015, Percona and/or its affiliates. All rights reserved.
 namespace toku {
 
 void locktree_manager::create(lt_create_cb create_cb, lt_destroy_cb destroy_cb,
-                              lt_escalate_cb escalate_cb, void *escalate_extra,
+                              lt_escalate_cb escalate_cb, void* escalate_extra,
                               toku_external_mutex_factory_t mutex_factory_arg) {
   mutex_factory = mutex_factory_arg;
   m_max_lock_memory = DEFAULT_MAX_LOCK_MEMORY;
@@ -109,8 +111,8 @@ int locktree_manager::set_max_lock_memory(size_t max_lock_memory) {
   return r;
 }
 
-int locktree_manager::find_by_dict_id(locktree *const &lt,
-                                      const DICTIONARY_ID &dict_id) {
+int locktree_manager::find_by_dict_id(locktree* const& lt,
+                                      const DICTIONARY_ID& dict_id) {
   if (lt->get_dict_id().dictid < dict_id.dictid) {
     return -1;
   } else if (lt->get_dict_id().dictid == dict_id.dictid) {
@@ -120,22 +122,22 @@ int locktree_manager::find_by_dict_id(locktree *const &lt,
   }
 }
 
-locktree *locktree_manager::locktree_map_find(const DICTIONARY_ID &dict_id) {
-  locktree *lt;
+locktree* locktree_manager::locktree_map_find(const DICTIONARY_ID& dict_id) {
+  locktree* lt;
   int r = m_locktree_map.find_zero<DICTIONARY_ID, find_by_dict_id>(dict_id, &lt,
                                                                    nullptr);
   return r == 0 ? lt : nullptr;
 }
 
-void locktree_manager::locktree_map_put(locktree *lt) {
+void locktree_manager::locktree_map_put(locktree* lt) {
   int r = m_locktree_map.insert<DICTIONARY_ID, find_by_dict_id>(
       lt, lt->get_dict_id(), nullptr);
   invariant_zero(r);
 }
 
-void locktree_manager::locktree_map_remove(locktree *lt) {
+void locktree_manager::locktree_map_remove(locktree* lt) {
   uint32_t idx;
-  locktree *found_lt;
+  locktree* found_lt;
   int r = m_locktree_map.find_zero<DICTIONARY_ID, find_by_dict_id>(
       lt->get_dict_id(), &found_lt, &idx);
   invariant_zero(r);
@@ -144,13 +146,13 @@ void locktree_manager::locktree_map_remove(locktree *lt) {
   invariant_zero(r);
 }
 
-locktree *locktree_manager::get_lt(DICTIONARY_ID dict_id, const comparator &cmp,
-                                   void *on_create_extra) {
+locktree* locktree_manager::get_lt(DICTIONARY_ID dict_id, const comparator& cmp,
+                                   void* on_create_extra) {
   // hold the mutex around searching and maybe
   // inserting into the locktree map
   mutex_lock();
 
-  locktree *lt = locktree_map_find(dict_id);
+  locktree* lt = locktree_map_find(dict_id);
   if (lt == nullptr) {
     XCALLOC(lt);
     lt->create(this, dict_id, cmp, mutex_factory);
@@ -178,7 +180,7 @@ locktree *locktree_manager::get_lt(DICTIONARY_ID dict_id, const comparator &cmp,
   return lt;
 }
 
-void locktree_manager::reference_lt(locktree *lt) {
+void locktree_manager::reference_lt(locktree* lt) {
   // increment using a sync fetch and add.
   // the caller guarantees that the lt won't be
   // destroyed while we increment the count here.
@@ -192,7 +194,7 @@ void locktree_manager::reference_lt(locktree *lt) {
   lt->add_reference();
 }
 
-void locktree_manager::release_lt(locktree *lt) {
+void locktree_manager::release_lt(locktree* lt) {
   bool do_destroy = false;
   DICTIONARY_ID dict_id = lt->get_dict_id();
 
@@ -228,7 +230,7 @@ void locktree_manager::release_lt(locktree *lt) {
   if (refs == 0) {
     mutex_lock();
     // lt may not have already been destroyed, so look it up.
-    locktree *find_lt = locktree_map_find(dict_id);
+    locktree* find_lt = locktree_map_find(dict_id);
     if (find_lt != nullptr) {
       // A locktree is still in the map with that dict_id, so it must be
       // equal to lt. This is true because dictionary ids are never reused.
@@ -258,8 +260,8 @@ void locktree_manager::release_lt(locktree *lt) {
 
 void locktree_manager::run_escalation(void) {
   struct escalation_fn {
-    static void run(void *extra) {
-      locktree_manager *mgr = (locktree_manager *)extra;
+    static void run(void* extra) {
+      locktree_manager* mgr = (locktree_manager*)extra;
       mgr->escalate_all_locktrees();
     };
   };
@@ -275,7 +277,7 @@ void locktree_manager::escalate_all_locktrees(void) {
   // get all locktrees
   mutex_lock();
   int num_locktrees = m_locktree_map.size();
-  locktree **locktrees = new locktree *[num_locktrees];
+  locktree** locktrees = new locktree*[num_locktrees];
   for (int i = 0; i < num_locktrees; i++) {
     int r = m_locktree_map.fetch(i, &locktrees[i]);
     invariant_zero(r);
@@ -311,23 +313,23 @@ bool locktree_manager::over_big_threshold(void) {
 }
 
 int locktree_manager::iterate_pending_lock_requests(
-    lock_request_iterate_callback callback, void *extra) {
+    lock_request_iterate_callback callback, void* extra) {
   mutex_lock();
   int r = 0;
   uint32_t num_locktrees = m_locktree_map.size();
   for (uint32_t i = 0; i < num_locktrees && r == 0; i++) {
-    locktree *lt;
+    locktree* lt;
     r = m_locktree_map.fetch(i, &lt);
     invariant_zero(r);
     if (r == EINVAL)  // Shouldn't happen, avoid compiler warning
       continue;
 
-    struct lt_lock_request_info *info = lt->get_lock_request_info();
+    struct lt_lock_request_info* info = lt->get_lock_request_info();
     toku_external_mutex_lock(&info->mutex);
 
     uint32_t num_requests = info->pending_lock_requests.size();
     for (uint32_t k = 0; k < num_requests && r == 0; k++) {
-      lock_request *req;
+      lock_request* req;
       r = info->pending_lock_requests.fetch(k, &req);
       invariant_zero(r);
       if (r == EINVAL) /* Shouldn't happen, avoid compiler warning */
@@ -390,7 +392,7 @@ void locktree_manager::add_escalator_wait_time(uint64_t t) {
   toku_mutex_unlock(&m_escalation_mutex);
 }
 
-void locktree_manager::escalate_locktrees(locktree **locktrees,
+void locktree_manager::escalate_locktrees(locktree** locktrees,
                                           int num_locktrees) {
   // there are too many row locks in the system and we need to tidy up.
   //
@@ -415,8 +417,8 @@ void locktree_manager::escalate_locktrees(locktree **locktrees,
 }
 
 struct escalate_args {
-  locktree_manager *mgr;
-  locktree **locktrees;
+  locktree_manager* mgr;
+  locktree** locktrees;
   int num_locktrees;
 };
 
@@ -433,8 +435,8 @@ void locktree_manager::locktree_escalator::destroy(void) {
 }
 
 void locktree_manager::locktree_escalator::run(
-    locktree_manager *mgr, void (*escalate_locktrees_fun)(void *extra),
-    void *extra) {
+    locktree_manager* mgr, void (*escalate_locktrees_fun)(void* extra),
+    void* extra) {
   uint64_t t0 = toku_current_time_microsec();
   toku_mutex_lock(&m_escalator_mutex);
   if (!m_escalator_running) {
@@ -477,7 +479,7 @@ void locktree_manager::get_status(LTM_STATUS statp) {
     lt_counters = m_lt_counters;
     num_locktrees = m_locktree_map.size();
     for (uint32_t i = 0; i < num_locktrees; i++) {
-      locktree *lt;
+      locktree* lt;
       int r = m_locktree_map.fetch(i, &lt);
       invariant_zero(r);
       if (r == EINVAL)  // Shouldn't happen, avoid compiler warning
@@ -508,12 +510,12 @@ void locktree_manager::get_status(LTM_STATUS statp) {
   *statp = ltm_status;
 }
 
-void locktree_manager::kill_waiter(void *extra) {
+void locktree_manager::kill_waiter(void* extra) {
   mutex_lock();
   int r = 0;
   uint32_t num_locktrees = m_locktree_map.size();
   for (uint32_t i = 0; i < num_locktrees; i++) {
-    locktree *lt;
+    locktree* lt;
     r = m_locktree_map.fetch(i, &lt);
     invariant_zero(r);
     if (r) continue;  // Get rid of "may be used uninitialized" warning

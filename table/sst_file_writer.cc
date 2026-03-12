@@ -5,6 +5,7 @@
 
 #include "rocksdb/sst_file_writer.h"
 
+#include <cstdint>
 #include <vector>
 
 #include "db/db_impl/db_impl.h"

@@ -5,6 +5,7 @@
 
 #include "db/merge_helper.h"
 
+#include <cstdint>
 #include <string>
 
 #include "db/blob/blob_fetcher.h"
